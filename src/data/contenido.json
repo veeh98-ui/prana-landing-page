@@ -60,11 +60,11 @@
         "descripcion": "La clase insignia de PRANA, en una sesión de 1 hora: primero trabajas fuerza y luego acondicionamiento metabólico. Entrenas para tener un cuerpo fuerte, funcional y que se vea bien."
       },
       {
-        "nombre": "Upper Strength",
+        "nombre": "Upper Strenght",
         "descripcion": "Una sesión enfocada en la fuerza de tren superior: pecho, espalda, hombros y brazos. Trabajas empujes, jalones y movimientos de control con técnica guiada por tu coach. Te ayuda a ganar fuerza, mejorar tu postura y construir una base sólida para tener un tren superior fuerte y estético, con la funcionalidad para dominar movimientos como las dominadas y los push-ups."
       },
       {
-        "nombre": "Lower Strength",
+        "nombre": "Low Strenght",
         "descripcion": "Una sesión enfocada en la fuerza de tren inferior: piernas, glúteos y core. Trabajas patrones básicos como sentadilla, bisagra de cadera y zancadas, con la progresión que necesites. Te ayuda a ganar fuerza, estabilidad y potencia para moverte mejor, y a construir un tren inferior fuerte y estético."
       },
       {
@@ -80,10 +80,10 @@
     "duracion_clase": "1 hora",
     "rotacion_semanal": {
       "Lunes": "Hybrid Training",
-      "Martes": "Upper Strength",
+      "Martes": "Upper Strenght",
       "Miércoles": "HYROX Engine",
-      "Jueves": "Upper Strength",
-      "Viernes": "Lower Strength",
+      "Jueves": "Upper Strenght",
+      "Viernes": "Low Strenght",
       "Sábado": "Hybrid Training (9:00 y 10:00 a.m.)"
     }
   },

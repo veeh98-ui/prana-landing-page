@@ -1,10 +1,25 @@
 ---
 import c from '../data/contenido.json';
+import { site } from '../data/site';
 const h = c.horarios;
 ---
 <section class="schedule" id="horarios">
   <div class="container">
     <h2 class="schedule__heading" data-reveal>Horarios.</h2>
+    <div id="en-vivo" hidden>
+      <div id="dias" role="group" aria-label="Día de clase"></div>
+      <div id="clases-vivas"></div>
+      <form id="muestra" hidden>
+        <h3 tabindex="-1"></h3>
+        <label>Nombre <input name="nombre" autocomplete="name" required minlength="2" maxlength="80" /></label>
+        <label>Correo <input name="email" type="email" autocomplete="email" required /></label>
+        <label><input type="checkbox" name="privacidad" required /> Acepto el <a href={import.meta.env.PUBLIC_AVISO_PRIVACIDAD} target="_blank" rel="noopener">aviso de privacidad</a>.</label>
+        <input hidden name="web" autocomplete="off" />
+        <button>Reservar clase muestra</button>
+      </form>
+      <p role="status" id="mensaje"></p>
+    </div>
+    <div id="fijo">
     <p class="prose schedule__lede" data-reveal>
       Clases de {h.duracion_clase} en dos bloques al día. Cada día toca una clase distinta.
     </p>
@@ -28,8 +43,42 @@ const h = c.horarios;
     <p class="schedule__note">
       Las reservas abren {c.reservas.apertura} y puedes cancelar sin penalización {c.reservas.cancelacion_sin_penalizacion}.
     </p>
+    <a href={site.instagramDmUrl}>Reserva por Instagram</a>
+    </div>
   </div>
 </section>
+<script>
+  if (import.meta.env.PUBLIC_RESERVA_MUESTRA === 'on') {
+    const params = new URLSearchParams(location.search);
+    const origen: Record<string,string> = {};
+    try {
+      for (const campo of ['utm_source','utm_medium','utm_campaign']) {
+        if (params.has(campo)) sessionStorage.setItem(campo, params.get(campo)!.slice(0,100));
+        origen[campo] = sessionStorage.getItem(campo) || '';
+      }
+    } catch { /* El almacenamiento puede estar deshabilitado. */ }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      observer.disconnect();
+      import('../horario').then(m => m.iniciar(origen)).catch(() => {});
+    });
+    observer.observe(document.getElementById('horarios')!);
+  }
+</script>
+<style is:global>
+  #horarios [hidden] { display: none; }
+  #dias { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+  #en-vivo button, #en-vivo input { font:inherit; color:white; background:black; padding:.8rem; border:1px solid #aaa; }
+  #en-vivo button { cursor:pointer; }
+  #en-vivo button:disabled { color:#bbb; cursor:default; }
+  #en-vivo button[aria-pressed=true], #muestra button { color:black; background:white; }
+  #clases-vivas, #muestra, #muestra label:not(:has([type=checkbox])) { display:grid; gap:.6rem; }
+  #clases-vivas button { text-align:left; }
+  #muestra { max-width:32rem; margin-block:2rem; }
+  #muestra input { min-width:0; }
+  #horarios a { text-decoration:underline; }
+  #mensaje { margin-top:1rem; }
+</style>
 <style>
   .schedule { padding-block: var(--space-2xl); background: var(--color-surface); }
   .schedule__heading { font-size: var(--fs-headline); margin-bottom: var(--space-sm); }
