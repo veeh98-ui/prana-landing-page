@@ -28,3 +28,11 @@ npm run build    # debe terminar en verde
 - Poner el dominio real en `site.ts` y quitar `noindex` en `Layout.astro` al lanzar.
 - Confirmar si hay clase en domingo.
 - Probar el menú móvil en un teléfono real (en emulador ya abre, cierra con la X y con Escape, y el botón se lee).
+
+## Horario en vivo y clase muestra (#186)
+
+Revisar primero el PR de la app. Hasta el corte con CrossHero dejar PUBLIC_RESERVA_MUESTRA sin definir. El horario fijo y el enlace de Instagram también sirven de respaldo sin conexión.
+
+Para una compilación de pruebas configurar PUBLIC_RESERVA_MUESTRA=on, PUBLIC_FIREBASE_PROJECT_ID, PUBLIC_FIREBASE_APP_ID, PUBLIC_FIREBASE_AUTH_DOMAIN, PUBLIC_FIREBASE_API_KEY, PUBLIC_RECAPTCHA_SITE_KEY (Enterprise) y PUBLIC_AVISO_PRIVACIDAD (URL aprobada). Son valores públicos de Netlify. Nunca colocar secretos de servidor. El SDK se importa al entrar en Horarios. Los UTM permanecen en la pestaña.
+
+Validar con datos sintéticos en dev tras autorización de Víctor. Abrir la misma sesión en la app y en dos pestañas, reservar el último lugar y confirmar el cambio en ambas, cancelar por correo y verificar la lista de espera. Probar también teclado, lector de pantalla y desconexión. Publicación y activación requieren decisiones independientes.
