@@ -91,7 +91,15 @@ export function iniciar(origen: Record<string,string>) {
     boton.disabled = true;
     mensaje.textContent = 'Reservando…';
     try {
-      await reservar({...Object.fromEntries(new FormData(formulario)), privacidad:true, sessionId, origen});
+      const datos = new FormData(formulario);
+      await reservar({
+        nombre: datos.get('nombre'),
+        email: datos.get('email'),
+        privacidad: datos.has('privacidad'),
+        web: datos.get('web'),
+        sessionId,
+        origen,
+      });
       formulario.reset();
       formulario.hidden = true;
       mensaje.textContent = 'Clase reservada. Revisa tu correo para ver los detalles y el enlace de cancelación.';

@@ -31,6 +31,8 @@ npm run build    # debe terminar en verde
 
 ## Horario en vivo y clase muestra (#186)
 
+El formulario solicita nombre, correo y aceptación del aviso de privacidad. Incluye una casilla oculta contra spam. La llamada envía exactamente nombre, email, privacidad, web, origen y sessionId. El servidor rechaza cualquier campo adicional.
+
 Revisar primero el PR de la app. Hasta el corte con CrossHero dejar PUBLIC_RESERVA_MUESTRA sin definir. El horario fijo y el enlace de Instagram también sirven de respaldo sin conexión.
 
 Para una compilación de pruebas configurar PUBLIC_RESERVA_MUESTRA=on, PUBLIC_FIREBASE_PROJECT_ID, PUBLIC_FIREBASE_APP_ID, PUBLIC_FIREBASE_AUTH_DOMAIN, PUBLIC_FIREBASE_API_KEY, PUBLIC_RECAPTCHA_SITE_KEY (Enterprise) y PUBLIC_AVISO_PRIVACIDAD (URL aprobada). Son valores públicos de Netlify. Nunca colocar secretos de servidor. El SDK se importa al entrar en Horarios. Los UTM permanecen en la pestaña.

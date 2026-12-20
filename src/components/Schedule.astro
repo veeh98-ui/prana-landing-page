@@ -13,7 +13,6 @@ const h = c.horarios;
         <h3 tabindex="-1"></h3>
         <label>Nombre <input name="nombre" autocomplete="name" required minlength="2" maxlength="80" /></label>
         <label>Correo <input name="email" type="email" autocomplete="email" required /></label>
-        <label>Teléfono de 10 dígitos <input name="telefono" type="tel" autocomplete="tel-national" pattern="[0-9]{10}" required /></label>
         <label><input type="checkbox" name="privacidad" required /> Acepto el <a href={import.meta.env.PUBLIC_AVISO_PRIVACIDAD} target="_blank" rel="noopener">aviso de privacidad</a>.</label>
         <input hidden name="web" autocomplete="off" />
         <button>Reservar clase muestra</button>
