@@ -26,40 +26,64 @@ export function iniciar(origen: Record<string,string>) {
   const agenda = new Map<number, Clase[]>();
   let elegido = dia(Date.now());
   let sessionId = '';
+  let diasMostrados = '';
+  let clasesMostradas = '';
   function pintar() {
     const ahora = Date.now();
-    const fechas = Array.from({length:8}, (_,i) => ahora + i*DIA);
-    if (!fechas.some(f => dia(f) === elegido)) elegido = dia(ahora);
+    const fechas = Array.from({length:8}, (_,i) => {
+      const fecha = ahora + i * DIA;
+      return { id: dia(fecha), texto: i ? etiqueta(fecha) : 'Hoy' };
+    });
+    if (!fechas.some(f => f.id === elegido)) elegido = dia(ahora);
     const foco = document.activeElement?.id;
-    dias.replaceChildren(...fechas.map((f,i) => {
-      const b = document.createElement('button');
-      b.id = 'dia-' + dia(f);
-      b.textContent = i ? etiqueta(f) : 'Hoy';
-      b.setAttribute('aria-pressed', String(dia(f) === elegido));
-      b.onclick = () => { elegido = dia(f); pintar(); };
-      return b;
-    }));
-    const clases = agenda.get(elegido) ?? [];
+    const vistaDias = JSON.stringify([elegido, fechas]);
+    if (vistaDias !== diasMostrados) {
+      diasMostrados = vistaDias;
+      dias.replaceChildren(...fechas.map(f => {
+        const b = document.createElement('button');
+        b.id = 'dia-' + f.id;
+        b.textContent = f.texto;
+        b.setAttribute('aria-pressed', String(f.id === elegido));
+        b.onclick = () => { elegido = f.id; pintar(); };
+        return b;
+      }));
+      if (foco?.startsWith('dia-')) document.getElementById(foco)?.focus({preventScroll:true});
+    }
+
+    const clases = (agenda.get(elegido) ?? []).map(c => {
+      const cuando = dia(c.abreEn) === dia(ahora + DIA) ? 'mañana'
+        : dia(c.abreEn) === dia(ahora) ? 'hoy' : etiqueta(c.abreEn);
+      const estado = c.estado === 'cancelada' ? 'Cancelada' : ahora >= c.cierraEn ? 'Cerrada' : !c.libres ? 'Llena'
+        : ahora < c.abreEn ? 'Abre ' + cuando + ' a las ' + hora(c.abreEn) : '';
+      const disponibilidad = c.libres + (c.libres === 1 ? ' lugar' : ' lugares') + ' · Reservar';
+      return {
+        id: c.sesionId,
+        deshabilitada: !!estado,
+        texto: [c.hora, c.programa, estado || disponibilidad].join(' · '),
+        titulo: [c.programa, etiqueta(c.cierraEn), c.hora].join(' · '),
+      };
+    });
+    const vistaClases = JSON.stringify(clases);
+    if (vistaClases === clasesMostradas) return;
+    clasesMostradas = vistaClases;
+
     lista.textContent = clases.length ? '' : 'Sin clases programadas.';
     for (const c of clases) {
       const b = document.createElement('button');
-      b.id = 'clase-' + c.sesionId;
-      const cuando = dia(c.abreEn) === dia(ahora+DIA) ? 'mañana' : dia(c.abreEn) === dia(ahora) ? 'hoy' : etiqueta(c.abreEn);
-      const estado = c.estado === 'cancelada' ? 'Cancelada' : ahora >= c.cierraEn ? 'Cerrada' : !c.libres ? 'Llena'
-        : ahora < c.abreEn ? 'Abre ' + cuando + ' a las ' + hora(c.abreEn) : '';
-      b.disabled = !!estado;
-      b.textContent = [c.hora,c.programa,estado || c.libres + (c.libres === 1 ? ' lugar' : ' lugares') + ' · Reservar'].join(' · ');
+      b.id = 'clase-' + c.id;
+      b.disabled = c.deshabilitada;
+      b.textContent = c.texto;
       b.onclick = () => {
-        sessionId = c.sesionId;
+        sessionId = c.id;
         mensaje.textContent = '';
         formulario.hidden = false;
         const titulo = formulario.querySelector('h3')!;
-        titulo.textContent = [c.programa, etiqueta(c.cierraEn), c.hora].join(' · ');
+        titulo.textContent = c.titulo;
         titulo.focus();
       };
       lista.append(b);
     }
-    if (foco && (foco.startsWith('dia-') || foco.startsWith('clase-'))) document.getElementById(foco)?.focus({preventScroll:true});
+    if (foco?.startsWith('clase-')) document.getElementById(foco)?.focus({preventScroll:true});
   }
   formulario.onsubmit = async e => {
     e.preventDefault();
@@ -72,9 +96,27 @@ export function iniciar(origen: Record<string,string>) {
       formulario.hidden = true;
       mensaje.textContent = 'Clase reservada. Revisa tu correo para ver los detalles y el enlace de cancelación.';
     } catch (error) {
-      const texto = error instanceof Error ? error.message : '';
-      mensaje.textContent = /^(Llena|Ya |Clase |Revisa |Demasiados |Reservas )/.test(texto) ? texto : 'No pudimos confirmar la reserva. Contacta a recepción.';
-      if (texto.startsWith('Llena')) {
+      const codigo = (error as { code?: string } | null)?.code?.replace(/^functions\//, '');
+      const detalles = (error as { details?: { motivo?: string } } | null)?.details;
+      const motivo = detalles?.motivo;
+      const llena = codigo === 'resource-exhausted' && motivo === 'llena';
+      switch (codigo) {
+        case 'resource-exhausted':
+          mensaje.textContent = llena ? 'Llena, elige otra.' : 'Demasiados intentos. Intenta en una hora.';
+          break;
+        case 'already-exists':
+          mensaje.textContent = motivo === 'cuenta' ? 'Ya tienes cuenta. Reserva desde la app.' : 'Ya reservaste una clase muestra.';
+          break;
+        case 'failed-precondition':
+          mensaje.textContent = motivo === 'desactivadas' ? 'Reservas desactivadas.' : 'Clase cancelada o fuera del horario de reserva.';
+          break;
+        case 'invalid-argument':
+          mensaje.textContent = 'Revisa el formulario.';
+          break;
+        default:
+          mensaje.textContent = 'No pudimos confirmar la reserva. Contacta a recepción.';
+      }
+      if (llena) {
         const siguientes = [...agenda.values()].flat().filter(c => c.estado === 'programada' && c.libres && c.sesionId !== sessionId &&
           c.abreEn <= Date.now() && Date.now() < c.cierraEn).sort((a,b) => a.cierraEn-b.cierraEn).slice(0,3);
         if (siguientes.length) mensaje.textContent += ' Disponibles: ' + siguientes.map(c => etiqueta(c.cierraEn)+' '+c.hora+' '+c.programa).join(', ');

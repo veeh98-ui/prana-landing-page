@@ -15,7 +15,7 @@
     "@fontsource/anton": "^5.3.1",
     "@fontsource/barlow": "^5.3.1",
     "astro": "^6.4.6",
-    "firebase": "^13.5.1",
+    "firebase": "13.4.0",
     "motion": "^12.40.0"
   },
   "devDependencies": {
