@@ -6,7 +6,7 @@
   },
   "cta": {
     "texto": "Reserva tu clase muestra gratis",
-    "destino": "Link del perfil de Instagram (@pranaxl)"
+    "destino": "Mensaje directo de Instagram (@pranaxl); horario de la página cuando se active la reserva"
   },
   "contacto": {
     "instagram": "@pranaxl",
@@ -35,7 +35,7 @@
     {
       "n": 1,
       "titulo": "Clase muestra gratis",
-      "texto": "Regístrate en el link del perfil de Instagram, prueba una clase sin costo y firma tu consentimiento informado."
+      "texto": "Prueba una clase sin costo y firma tu consentimiento informado."
     },
     {
       "n": 2,
@@ -128,7 +128,7 @@
       "id": "clase-muestra",
       "nombre": "Clase muestra",
       "precio_mxn": 0,
-      "nota": "Gratis. Registro en el link del perfil de Instagram"
+      "nota": "Gratis"
     }
   ],
   "convenios": [

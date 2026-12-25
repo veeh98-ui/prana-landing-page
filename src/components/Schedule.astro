@@ -1,6 +1,6 @@
 ---
 import c from '../data/contenido.json';
-import { site } from '../data/site';
+import { site, reservaEnLinea } from '../data/site';
 const h = c.horarios;
 ---
 <section class="schedule" id="horarios">
@@ -40,7 +40,7 @@ const h = c.horarios;
       </table>
     </div>
 
-    <a class="schedule__link" href={site.instagramDmUrl}>Reserva por Instagram</a>
+    {reservaEnLinea && <a class="schedule__link" href={site.instagramDmUrl}>Reserva por Instagram</a>}
     </div>
   </div>
 </section>

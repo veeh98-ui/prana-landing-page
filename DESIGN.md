@@ -64,7 +64,7 @@ Astro components in `src/components/`, content from `src/data/contenido.json` (s
 - Keep Anton for statements and Barlow for everything else.
 - Thread the Λ peak through the identity.
 - Use real studio photos; the page should show the actual floor and people.
-- Keep every CTA pointing to the free trial class.
+- Keep every CTA pointing to the free trial class, and keep them few: nav, hero and the closing band. No booking button inside each section.
 
 **Don't**
 - Don't repeat a fact in several sections; say it once where it is needed.

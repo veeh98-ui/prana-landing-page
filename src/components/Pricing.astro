@@ -1,8 +1,6 @@
 ---
 import c from '../data/contenido.json';
-import { site } from '../data/site';
 const mxn = new Intl.NumberFormat('es-MX');
-const muestra = c.planes.find((p) => p.id === 'clase-muestra')!;
 const inscripcion = c.planes.find((p) => p.id === 'inscripcion')!;
 // "Base · 3 meses" -> "3 meses": el nombre del plan ya encabeza la lista.
 const base = c.planes
@@ -13,9 +11,6 @@ const pases = c.planes.filter((p) => ['week-pass', 'drop-in'].includes(p.id));
 <section class="pricing" id="precios">
   <div class="container">
     <h2 class="pricing__heading">Planes y precios.</h2>
-    <p class="prose pricing__lede">
-      La {muestra.nombre.toLowerCase()} es <strong>gratis</strong>.
-    </p>
 
     <div class="pricing__grid">
       <div class="base">
@@ -48,16 +43,12 @@ const pases = c.planes.filter((p) => ['week-pass', 'drop-in'].includes(p.id));
         </li>
       </ul>
     </div>
-
-    <a href={site.instagramUrl} target="_blank" rel="noopener" class="btn btn-primary pricing__cta">{c.cta.texto}</a>
   </div>
 </section>
 <style>
   .pricing { padding-block: var(--space-2xl); }
-  .pricing__heading { font-size: var(--fs-headline); margin-bottom: var(--space-sm); }
-  .pricing__lede { color: var(--color-muted); font-size: var(--fs-title); margin-bottom: var(--space-lg); }
-  .pricing__lede strong { color: var(--color-ink); }
-  .pricing__grid { display: grid; gap: var(--space-md); margin-bottom: var(--space-lg); }
+  .pricing__heading { font-size: var(--fs-headline); margin-bottom: var(--space-lg); }
+  .pricing__grid { display: grid; gap: var(--space-md); }
 
   .price { font-family: var(--font-display); font-size: clamp(2.25rem, 2.5vw + 1rem, 3.5rem); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .price span { font-size: 0.5em; vertical-align: top; margin-right: 0.1em; }
