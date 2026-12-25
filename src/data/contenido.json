@@ -141,15 +141,23 @@
   "faq": [
     [
       "¿Necesito experiencia?",
-      "No. El coach te explica la técnica de cada ejercicio y te da la progresión que necesites, desde tu primera clase."
+      "No. El coach te explica la técnica de cada ejercicio y adapta la progresión a tu nivel desde la primera clase."
+    ],
+    [
+      "¿Qué debo llevar?",
+      "Ropa deportiva y una toalla para el sudor. Llega 10 minutos antes de tu clase. No contamos con estacionamiento, regaderas ni lockers."
+    ],
+    [
+      "¿Puedo entrenar si tengo una lesión o estoy embarazada?",
+      "Platícalo con el coach antes de tu clase. Juntos evalúan tu situación para definir cómo proceder."
     ],
     [
       "¿Puedo ir solo un día?",
-      "Sí. El Drop In cuesta $150 y vale por una clase. Si vienes varios días, el Week Pass cuesta $625 por 5 días hábiles seguidos. Con ninguno pagas inscripción."
+      "Sí. El Drop In cuesta $150 y es válido por una clase. Si vienes varios días, el Week Pass cuesta $625 por 5 días hábiles seguidos. Ninguno requiere inscripción."
     ],
     [
       "¿Aceptan Wellhub o TotalPass?",
-      "Sí, puedes entrenar con cualquiera de los dos, sin contratar un plan de PRANA."
+      "Sí, aceptamos ambos y no necesitas contratar un plan de PRANA. La membresía se contrata directamente con Wellhub o TotalPass."
     ]
   ]
 }
