@@ -69,7 +69,7 @@ const h = c.horarios;
   #dias { display:flex; gap:var(--space-2xs); flex-wrap:wrap; margin-bottom:var(--space-sm); }
   #en-vivo button, #en-vivo input { font:inherit; color:var(--color-ink); background:var(--color-bg); min-height:2.75rem; padding:.7rem 1rem; border:1px solid var(--color-accent-bright); border-radius:2px; }
   #en-vivo button { cursor:pointer; font-weight:600; }
-  #en-vivo button:hover:not(:disabled) { border-color:var(--color-ink); background:var(--color-surface-raised); }
+  #en-vivo button:hover:not(:disabled, [aria-pressed=true]) { border-color:var(--color-ink); background:var(--color-surface-raised); }
   #en-vivo button:disabled { color:var(--color-accent-bright); border-color:var(--color-line); cursor:default; }
   #en-vivo button[aria-pressed=true], #en-vivo #muestra button { color:var(--color-bg); background:var(--color-ink); }
   #clases-vivas, #muestra, #muestra label:not(:has([type=checkbox])) { display:grid; gap:.6rem; }
