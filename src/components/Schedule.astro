@@ -1,9 +1,10 @@
 ---
 import c from '../data/contenido.json';
-import { site, reservaEnLinea, proyectoHorario } from '../data/site';
+import { site, reservaEnLinea, proyectoHorario, avisoPrivacidad } from '../data/site';
 const h = c.horarios;
+const conReserva = reservaEnLinea && !!avisoPrivacidad;
 ---
-<section class="schedule" id="horarios" data-proyecto={proyectoHorario || undefined}>
+<section class="schedule" id="horarios" data-proyecto={proyectoHorario || undefined} data-reserva={conReserva ? '' : undefined}>
   <div class="container">
     <h2 class="schedule__heading">Horarios.</h2>
     <div id="en-vivo" hidden>
@@ -13,7 +14,7 @@ const h = c.horarios;
         <h3 tabindex="-1"></h3>
         <label>Nombre <input name="nombre" autocomplete="name" required minlength="2" maxlength="80" /></label>
         <label>Correo <input name="email" type="email" autocomplete="email" required /></label>
-        <label><input type="checkbox" name="privacidad" required /> Acepto el <a href={import.meta.env.PUBLIC_AVISO_PRIVACIDAD} target="_blank" rel="noopener">aviso de privacidad</a>.</label>
+        <label><input type="checkbox" name="privacidad" required /> Acepto el <a href={avisoPrivacidad} target="_blank" rel="noopener">aviso de privacidad</a>.</label>
         <input hidden name="web" autocomplete="off" />
         <button>Reservar clase muestra</button>
       </form>
@@ -59,7 +60,7 @@ const h = c.horarios;
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting)) return;
       observer.disconnect();
-      import('../horario').then(m => m.iniciar(proyecto, origen)).catch(() => {});
+      import('../horario').then(m => m.iniciar(proyecto, origen, 'reserva' in seccion.dataset)).catch(() => {});
     }, { rootMargin: '600px 0px' });
     observer.observe(seccion);
   }

@@ -10,9 +10,15 @@ export const reservaEnLinea = import.meta.env.PUBLIC_RESERVA_MUESTRA === 'on';
 // previas (toda rama que no sea main) usan el de pruebas; producción sigue con el horario fijo
 // hasta definir PUBLIC_FIREBASE_PROJECT_ID.
 const ramaCloudflare = process.env.CF_PAGES_BRANCH;
+const vistaPrevia = !!ramaCloudflare && ramaCloudflare !== 'main';
 export const proyectoHorario: string =
   import.meta.env.PUBLIC_FIREBASE_PROJECT_ID ||
-  (ramaCloudflare && ramaCloudflare !== 'main' ? 'prana-training-dev' : '');
+  (vistaPrevia ? 'prana-training-dev' : '');
+
+// Aviso de privacidad que se acepta al reservar. Las vistas previas usan el que ya publica la app.
+export const avisoPrivacidad: string =
+  import.meta.env.PUBLIC_AVISO_PRIVACIDAD ||
+  (vistaPrevia ? 'https://prana-training-dev.web.app/privacidad' : '');
 
 export const site = {
   name: 'Prana Training Studio',

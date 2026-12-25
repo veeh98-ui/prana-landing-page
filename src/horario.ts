@@ -13,9 +13,9 @@ const DIA = 86400000;
 
 // El horario es de lectura pública y solo necesita el proyecto. La reserva necesita además
 // el interruptor, el aviso de privacidad y App Check; sin ellos el horario solo se consulta.
-export function iniciar(proyecto: string, origen: Record<string,string>) {
+export function iniciar(proyecto: string, origen: Record<string,string>, reservaEncendida: boolean) {
   const env = import.meta.env;
-  const conReserva = env.PUBLIC_RESERVA_MUESTRA === 'on' && !!env.PUBLIC_AVISO_PRIVACIDAD && !!env.PUBLIC_RECAPTCHA_SITE_KEY;
+  const conReserva = reservaEncendida && !!env.PUBLIC_RECAPTCHA_SITE_KEY;
   const app = initializeApp({apiKey:env.PUBLIC_FIREBASE_API_KEY, appId:env.PUBLIC_FIREBASE_APP_ID,
     projectId:proyecto, authDomain:env.PUBLIC_FIREBASE_AUTH_DOMAIN});
   if (conReserva) initializeAppCheck(app, {provider:new ReCaptchaEnterpriseProvider(env.PUBLIC_RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled:true});
