@@ -3,10 +3,10 @@ import c from '../data/contenido.json';
 ---
 <section class="first" id="como-empezar">
   <div class="container">
-    <h2 class="first__heading" data-reveal>Cómo empezar.</h2>
+    <h2 class="first__heading">Cómo empezar.</h2>
     <ol class="first__steps">
       {c.pasos.map((paso) => (
-        <li class="first__step" data-reveal>
+        <li class="first__step">
           <span class="first__n" aria-hidden="true">{paso.n}</span>
           <h3 class="first__title">{paso.titulo}</h3>
           <p class="prose first__text">{paso.texto}</p>
@@ -16,13 +16,14 @@ import c from '../data/contenido.json';
   </div>
 </section>
 <style>
-  .first { padding-block: var(--space-2xl); }
-  .first__heading { font-size: var(--fs-headline); margin-bottom: var(--space-xl); }
-  .first__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-lg); }
-  .first__step { padding-top: var(--space-sm); border-top: 1px solid color-mix(in oklch, var(--color-primary) 55%, transparent); }
-  .first__n { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; color: var(--color-accent-bright); }
-  .first__title { font-size: clamp(1.4rem, 2vw, 2rem); margin: var(--space-2xs) 0; }
-  .first__text { color: var(--color-muted); max-width: 36ch; }
-  @media (min-width: 48rem) { .first__steps { grid-template-columns: repeat(2, 1fr); gap: var(--space-lg) var(--space-md); } }
-  @media (min-width: 64rem) { .first__steps { grid-template-columns: repeat(4, 1fr); } }
+  .first { padding-block: var(--space-2xl); background: var(--color-surface); }
+  .first__heading { font-size: var(--fs-headline); margin-bottom: var(--space-lg); }
+  .first__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md) var(--space-lg); }
+  .first__step { display: grid; grid-template-columns: 3.25rem 1fr; align-items: start; align-content: start; }
+  .first__n { grid-row: span 2; font-family: var(--font-display); font-size: 4rem; line-height: 0.95; }
+  .first__title { font-size: clamp(1.5rem, 1vw + 1.15rem, 2rem); margin-bottom: var(--space-2xs); }
+  .first__text { color: var(--color-muted); max-width: 40ch; }
+  @media (min-width: 48rem) { .first__steps { grid-template-columns: repeat(2, 1fr); } }
+  /* El primer paso es el que importa: ocupa más ancho. */
+  @media (min-width: 64rem) { .first__steps { grid-template-columns: 1.4fr 1.2fr 1fr 1.4fr; gap: var(--space-md); } .first__step { grid-template-columns: 1fr; } .first__n { grid-row: auto; font-size: 6rem; margin-bottom: var(--space-xs); } }
 </style>

@@ -11,7 +11,7 @@ npm run dev      # http://localhost:4321
 npm run build    # debe terminar en verde
 ```
 
-`npx astro check` muestra 3 errores `ts(2769)` conocidos (ver CLAUDE.md).
+`npx astro check` debe terminar sin errores.
 
 ## Estado
 - Contenido real en `src/data/contenido.json` (fuente única). Instagram y dirección en `src/data/site.ts`.
@@ -22,8 +22,10 @@ npm run build    # debe terminar en verde
 - Revisado en escritorio (1280 px) y celular (375 px).
 - Corregido (15 dic): las Λ del logo no se veían (decía "PRN"), el botón del menú móvil salía blanco sobre blanco y la X para cerrarlo quedaba tapada.
 - `DESIGN.md`, `PRODUCT.md` y `CLAUDE.md` ya describen la marca actual.
+- Mejora de diseño con la guía Impeccable (24 dic): portada con rotación semanal, clases y precios sin tarjetas repetidas, ubicación legible y sin librería de animación. PR Club se quitó y las preguntas frecuentes quedaron en tres, a petición de Víctor.
 
 ## Pendiente
+- Confirmar si «Upper Strenght» y «Low Strenght» se corrigen a «Strength» (así están también en CrossHero).
 - Fotos reales del estudio (el hero y "Qué es PRANA" usan Unsplash).
 - Poner el dominio real en `site.ts` y quitar `noindex` en `Layout.astro` al lanzar.
 - Confirmar si hay clase en domingo.

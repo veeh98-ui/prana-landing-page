@@ -10,18 +10,18 @@ const diasDe = (nombre: string) =>
 ---
 <section class="classes" id="clases">
   <div class="container">
-    <h2 class="classes__heading" data-reveal>Nuestras clases.</h2>
-    <p class="prose classes__lede" data-reveal>
+    <h2 class="classes__heading">Nuestras clases.</h2>
+    <p class="prose classes__lede">
       Todas duran {c.clases.duracion} y las dirige un coach.
     </p>
-    <ul class="classes__grid">
+    <ul class="classes__list">
       {c.clases.lista.map((clase) => (
-        <li class="class-card" data-reveal>
-          <h3 class="class-card__name">{clase.nombre}</h3>
-          <p class="prose class-card__description">{clase.descripcion}</p>
-          <p class="class-card__days">
-            {diasDe(clase.nombre).map((d) => <span>{d}</span>)}
-          </p>
+        <li class="class-row">
+          <h3 class="class-row__name">{clase.nombre}</h3>
+          <div class="class-row__body">
+            <p class="class-row__days">{diasDe(clase.nombre).map((d, i) => (i ? d.toLowerCase() : d)).join(' y ')}</p>
+            <p class="prose class-row__description">{clase.descripcion}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -32,17 +32,17 @@ const diasDe = (nombre: string) =>
   .classes { padding-block: var(--space-2xl); }
   .classes__heading { font-size: var(--fs-headline); margin-bottom: var(--space-sm); }
   .classes__lede { color: var(--color-muted); font-size: var(--fs-title); margin-bottom: var(--space-lg); }
-  .classes__grid { list-style: none; margin: 0 0 var(--space-lg); padding: 0; display: grid; gap: var(--space-sm); }
-  .class-card {
-    display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-md);
-    background: var(--color-surface); border: 1px solid color-mix(in oklch, var(--color-ink) 12%, transparent); border-radius: 4px;
+  .classes__list { list-style: none; margin: 0 0 var(--space-lg); padding: 0; border-bottom: 1px solid var(--color-line); }
+  .class-row { display: grid; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-md); border-top: 1px solid var(--color-line); }
+  .class-row__name { font-size: clamp(2rem, 3.2vw + 1rem, 3.5rem); }
+  .class-row__days { font-weight: 700; margin-bottom: var(--space-3xs); }
+  .class-row__description { color: var(--color-muted); }
+  /* La clase insignia abre la lista a mayor escala. */
+  .class-row:first-child .class-row__name { font-size: clamp(3rem, 8.5vw + 0.75rem, 8rem); }
+  .class-row:first-child .class-row__description { color: var(--color-ink); font-size: var(--fs-title); line-height: 1.45; }
+  @media (min-width: 64rem) {
+    .class-row { grid-template-columns: 5fr 7fr; padding-block: var(--space-lg); }
+    .class-row:first-child { grid-template-columns: 1fr; }
+    .class-row:first-child .class-row__body { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-lg); }
   }
-  .class-card__name { font-size: clamp(1.75rem, 3vw, 2.5rem); }
-  .class-card__description { color: var(--color-muted); flex: 1; }
-  .class-card__days { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-top: var(--space-xs); }
-  .class-card__days span {
-    font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-    padding: 0.35em 0.8em; border: 1px solid color-mix(in oklch, var(--color-ink) 30%, transparent); border-radius: 999px;
-  }
-  @media (min-width: 48rem) { .classes__grid { grid-template-columns: repeat(2, 1fr); } }
 </style>

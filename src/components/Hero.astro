@@ -4,33 +4,36 @@ import { site } from '../data/site';
 
 // Tres frases del lema, una por línea (la del medio va con contorno).
 const lema = c.marca.lema.split('. ').map((t) => t.replace(/\.$/, '') + '.');
-const nombres = c.clases.lista.map((x) => x.nombre.toUpperCase());
+
+// "Hybrid Training (9:00 y 10:00 a.m.)" -> "Hybrid Training"
+const semana = Object.entries(c.horarios.rotacion_semanal).map(([dia, clase]) => ({
+  dia,
+  clase: clase.replace(/\s*\(.*\)$/, ''),
+}));
+
+// Foto provisional de Unsplash: cambiarla por una del estudio.
+const foto = (w: number) =>
+  `https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=${w}&q=75`;
 ---
 
 <section class="hero" id="top">
   <div class="hero__media" aria-hidden="true">
     <img
-      src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=2000&q=80"
+      src={foto(1600)}
+      srcset={[640, 1000, 1600, 2000].map((w) => `${foto(w)} ${w}w`).join(', ')}
+      sizes="100vw"
       alt=""
       fetchpriority="high"
     />
     <div class="hero__scrim"></div>
   </div>
 
-  <div class="hero__brand" aria-hidden="true">
-    <span class="hero__brand-letters hero__brand-letters--l">PR</span>
-    <svg
-      class="hero__brand-mark"
-      viewBox="8 12 84 76"
-      preserveAspectRatio="xMidYMid meet"
-    >
-      <path d="M46 12 H54 L92 88 H72 L50 46 L28 88 H8 Z" pathLength="1" />
-    </svg>
-    <span class="hero__brand-letters hero__brand-letters--r">NA</span>
-  </div>
+  <svg class="hero__peak" viewBox="7 11 86 78" aria-hidden="true">
+    <path d="M46 12 H54 L92 88 H72 L50 46 L28 88 H8 Z" pathLength="1" />
+  </svg>
 
   <div class="container hero__content">
-    <h1 class="hero__title">
+    <h1 class="hero__title" lang="en">
       <span class="hero__line">{lema[0]}</span>
       <span class="hero__line hero__line--accent">{lema[1]}</span>
       <span class="hero__line">{lema[2]}</span>
@@ -47,10 +50,17 @@ const nombres = c.clases.lista.map((x) => x.nombre.toUpperCase());
     </div>
   </div>
 
-  <div class="hero__marquee" aria-hidden="true">
-    <div class="hero__marquee-track">
-      {[0, 1, 2, 3].map(() => nombres.map((n) => <span>{n}</span>))}
-    </div>
+  <div class="container">
+    <ol class="hero__week" aria-label="Clase de cada día">
+      {semana.map(({ dia, clase }) => (
+        <li data-dia={dia}>
+          <a href="#horarios">
+            <span class="hero__day">{dia}</span>
+            <span class="hero__class">{clase}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
@@ -63,12 +73,13 @@ const nombres = c.clases.lista.map((x) => x.nombre.toUpperCase());
     justify-content: flex-end;
     overflow: hidden;
     isolation: isolate;
+    padding-bottom: var(--space-sm);
   }
 
   .hero__media {
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: -2;
   }
 
   .hero__media img {
@@ -76,91 +87,40 @@ const nombres = c.clases.lista.map((x) => x.nombre.toUpperCase());
     height: 100%;
     object-fit: cover;
     object-position: center 35%;
+    filter: grayscale(1) contrast(1.05);
   }
 
   .hero__scrim {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to top, var(--color-bg) 5%, color-mix(in oklch, var(--color-bg) 25%, transparent) 55%, color-mix(in oklch, var(--color-bg) 65%, transparent) 100%),
-      linear-gradient(to right, color-mix(in oklch, var(--color-bg) 55%, transparent), transparent 70%);
+      linear-gradient(to top, var(--color-bg) 12%, color-mix(in oklch, var(--color-bg) 45%, transparent) 60%, color-mix(in oklch, var(--color-bg) 65%, transparent) 100%),
+      linear-gradient(to right, color-mix(in oklch, var(--color-bg) 60%, transparent), transparent 75%);
+  }
+
+  /* La Λ del estudio, a escala de muro: se traza sola al cargar. */
+  .hero__peak {
+    display: none;
+    position: absolute;
+    z-index: -1;
+    bottom: 14rem;
+    right: max(3rem, calc((100vw - 78rem) / 2));
+    height: min(58svh, 34vw);
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 0.25;
+    opacity: 0.55;
+    pointer-events: none;
   }
 
   .hero__content {
-    position: relative;
-    z-index: 1;
-    padding-block: var(--space-2xl) var(--space-lg);
-  }
-
-  /* Centred PRΛNA watermark. On load the serif letters fade in closed over the
-     middle, then part outward to open a gap where the Λ mark strokes itself in. */
-  .hero__brand {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.04em;
-    pointer-events: none;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(4rem, 17vw, 15rem);
-    line-height: 1;
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-  }
-
-  .hero__brand-letters {
-    color: var(--color-ink);
-    opacity: 0.14;
-  }
-
-  .hero__brand-letters--l {
-    animation: brand-open-l 1.7s var(--ease-out-expo) both;
-  }
-
-  .hero__brand-letters--r {
-    animation: brand-open-r 1.7s var(--ease-out-expo) both;
-  }
-
-  .hero__brand-mark {
-    height: 0.72em;
-    width: auto;
-    fill: none;
-    stroke: var(--color-primary);
-    stroke-width: 1.5;
-    vector-effect: non-scaling-stroke;
-    opacity: 0.5;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: brand-draw 1.7s var(--ease-out-expo) 0.85s forwards;
-  }
-
-  @keyframes brand-open-l {
-    0% { opacity: 0; transform: translateX(0.62em); }
-    42% { opacity: 0.14; transform: translateX(0.62em); }
-    100% { opacity: 0.14; transform: translateX(0); }
-  }
-
-  @keyframes brand-open-r {
-    0% { opacity: 0; transform: translateX(-0.62em); }
-    42% { opacity: 0.14; transform: translateX(-0.62em); }
-    100% { opacity: 0.14; transform: translateX(0); }
-  }
-
-  @keyframes brand-draw {
-    to { stroke-dashoffset: 0; }
+    padding-block: 6rem var(--space-md);
   }
 
   .hero__title {
-    font-size: clamp(2.5rem, 11vw, 6rem);
-    line-height: 0.98;
+    font-size: clamp(3rem, min(16.5vw, 17svh), 9.5rem);
+    line-height: 1;
     letter-spacing: -0.005em;
-    text-transform: uppercase;
-    display: flex;
-    flex-direction: column;
-    gap: 0.04em;
   }
 
   .hero__line {
@@ -169,92 +129,115 @@ const nombres = c.clases.lista.map((x) => x.nombre.toUpperCase());
 
   .hero__line--accent {
     color: transparent;
-    -webkit-text-stroke: 2px var(--color-ink);
-    paint-order: stroke fill;
+    -webkit-text-stroke: clamp(1.5px, 0.2vw, 2.5px) var(--color-ink);
   }
 
   .hero__foot {
-    margin-top: var(--space-lg);
+    margin-top: var(--space-md);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: var(--space-md);
+    gap: var(--space-sm) var(--space-md);
   }
 
   .hero__lede {
     max-width: 38ch;
     font-size: var(--fs-title);
-    color: var(--color-ink);
+    line-height: 1.4;
   }
 
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    gap: var(--space-xs);
   }
 
-  .hero__marquee {
-    position: relative;
-    z-index: 1;
-    border-top: 1px solid color-mix(in oklch, var(--color-ink) 12%, transparent);
-    overflow: hidden;
-    padding-block: var(--space-sm);
+  .hero__week {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--color-line);
   }
 
-  .hero__marquee-track {
-    display: flex;
-    gap: 2.5rem;
-    width: max-content;
-    font-family: var(--font-body);
-    font-weight: 800;
-    font-size: clamp(0.9rem, 1.6vw, 1.25rem);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    animation: marquee 36s linear infinite;
+  .hero__week a {
+    display: grid;
+    align-content: start;
+    gap: 0.1rem;
+    height: 100%;
+    padding: var(--space-xs);
+    text-decoration: none;
+    line-height: 1.25;
+    transition: background-color var(--duration-fast) var(--ease-out-quart);
   }
 
-  .hero__marquee-track span:nth-child(odd) {
+  .hero__week a:hover {
+    background: color-mix(in oklch, var(--color-ink) 12%, transparent);
+  }
+
+  .hero__day {
+    font-size: 0.875rem;
     color: var(--color-accent-bright);
   }
 
-  /* Hover the station belt to hold it still and read one — the dim names light up. */
-  .hero__marquee:hover .hero__marquee-track,
-  .hero__marquee:focus-within .hero__marquee-track {
-    animation-play-state: paused;
-    color: var(--color-ink);
+  .hero__class {
+    font-size: 0.9375rem;
+    font-weight: 700;
   }
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+  .hero__week [aria-current] a {
+    background: var(--color-ink);
+    color: var(--color-bg);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero__marquee-track {
-      animation: none;
-    }
-
-    /* Skip the reveal choreography; show the finished PRΛNA wordmark at rest. */
-    .hero__brand-letters,
-    .hero__brand-mark {
-      animation: none;
-    }
-
-    .hero__brand-letters {
-      opacity: 0.14;
-      transform: none;
-    }
-
-    .hero__brand-mark {
-      stroke-dashoffset: 0;
-    }
+  .hero__week [aria-current] .hero__day {
+    color: inherit;
   }
 
   @media (min-width: 48rem) {
-    .hero__lede {
-      font-size: 1.375rem;
+    .hero__week {
+      grid-template-columns: repeat(6, 1fr);
     }
+
+    .hero__week a {
+      padding: var(--space-sm) var(--space-xs);
+    }
+
+    .hero__class {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* Solo donde cabe sin cruzarse con el texto. */
+  @media (min-width: 64rem) {
+    .hero__peak {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__line,
+    .hero__foot {
+      animation: hero-rise 0.9s var(--ease-out-expo) backwards;
+    }
+
+    .hero__line:nth-child(2) { animation-delay: 0.1s; }
+    .hero__line:nth-child(3) { animation-delay: 0.2s; }
+    .hero__foot { animation-delay: 0.35s; }
+
+    .hero__peak path {
+      animation: hero-draw 2s var(--ease-out-quart) 0.3s backwards;
+    }
+  }
+
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(0.35em); }
+  }
+
+  @keyframes hero-draw {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
   }
 </style>

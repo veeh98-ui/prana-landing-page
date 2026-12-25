@@ -4,7 +4,6 @@ import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import QueEs from '../components/QueEs.astro';
 import Clases from '../components/Clases.astro';
-import PRClub from '../components/PRClub.astro';
 import Location from '../components/Location.astro';
 import Schedule from '../components/Schedule.astro';
 import Pricing from '../components/Pricing.astro';
@@ -23,7 +22,6 @@ import Footer from '../components/Footer.astro';
     <Schedule />
     <Pricing />
     <FirstSession />
-    <PRClub />
     <FAQ />
     <Location />
     <CTA />
@@ -31,70 +29,13 @@ import Footer from '../components/Footer.astro';
   <Footer />
 
   <script>
-    import { animate, inView, stagger } from 'motion';
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    const EASE = [0.16, 1, 0.3, 1] as const;
-
-    if (!prefersReducedMotion) {
-      // Hero entrance: staggered headline lines, then lede/actions, then marquee.
-      animate(
-        Array.from(document.querySelectorAll<Element>('.hero__line')),
-        { opacity: [0, 1], transform: ['translateY(0.4em)', 'translateY(0)'] },
-        { duration: 0.9, delay: stagger(0.12, { startDelay: 0.2 }), easing: EASE }
-      );
-      animate(
-        Array.from(document.querySelectorAll<Element>('.hero__foot')),
-        { opacity: [0, 1], transform: ['translateY(1rem)', 'translateY(0)'] },
-        { duration: 0.8, delay: 0.7, easing: EASE }
-      );
-      animate(
-        Array.from(document.querySelectorAll<Element>('.hero__marquee')),
-        { opacity: [0, 1] },
-        { duration: 1, delay: 1, easing: EASE }
-      );
-
-      // Scroll-driven reveals. The motion is matched to what's being revealed,
-      // not one uniform entrance for every section.
-      const fadeUp = {
-        keyframes: { opacity: [0, 1], transform: ['translateY(2rem)', 'translateY(0)'] },
-        options: { duration: 0.8, easing: EASE },
-      };
-      const slideFrom = (dir: -1 | 1) => ({
-        keyframes: { opacity: [0, 1], transform: [`translateX(${dir * 2.5}rem)`, 'translateX(0)'] },
-        options: { duration: 0.95, easing: EASE },
-      });
-      const stepForward = {
-        keyframes: { opacity: [0, 1], transform: ['translateY(1.5rem) scale(0.96)', 'translateY(0) scale(1)'] },
-        options: { duration: 0.9, easing: EASE },
-      };
-      const wipeUp = {
-        keyframes: {
-          opacity: [0, 1],
-          transform: ['translateY(1rem)', 'translateY(0)'],
-          clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'],
-        },
-        options: { duration: 1, easing: EASE },
-      };
-
-      const pick = (el: Element) => {
-        if (el.matches('.program')) {
-          // Programs alternate sides on desktop; let the motion echo that.
-          const fromRight = Array.from(el.parentElement!.children).indexOf(el) % 2 === 1;
-          return slideFrom(fromRight ? 1 : -1);
-        }
-        if (el.matches('.coach')) return stepForward;
-        if (el.matches('.about__media')) return wipeUp;
-        return fadeUp;
-      };
-
-      document.querySelectorAll<Element>('main section:not(#top) [data-reveal]').forEach((el) => {
-        const { keyframes, options } = pick(el);
-        inView(el, () => { animate(el, keyframes, options); }, { margin: '0px 0px -10% 0px' });
-      });
-    }
+    // Marca el día de hoy (hora de Xalapa) en la rotación semanal.
+    const hoy = new Date().toLocaleDateString('es-MX', {
+      weekday: 'long',
+      timeZone: 'America/Mexico_City',
+    });
+    document.querySelectorAll<HTMLElement>('[data-dia]').forEach((el) => {
+      if (el.dataset.dia!.toLowerCase() === hoy) el.setAttribute('aria-current', 'date');
+    });
   </script>
 </Layout>

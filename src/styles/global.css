@@ -25,13 +25,14 @@
   --color-accent-2-bright: oklch(0.90 0 0);
   --color-accent-2-glow: oklch(0.42 0 0 / 0.35);
 
-  /* Typography — high-contrast serif display (matches the engraved PRΛNA wordmark)
-     paired on a contrast axis with a grotesque sans for body/UI. */
+  --color-line: color-mix(in oklch, var(--color-ink) 16%, transparent);
+
+  /* Tipografía: Anton para afirmaciones, Barlow para leer y para la interfaz. */
   --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   --font-body: 'Barlow', system-ui, sans-serif;
 
-  --fs-display: clamp(2.75rem, 5vw + 1.5rem, 6rem);
-  --fs-headline: clamp(2rem, 3vw + 1rem, 3.5rem);
+  --fs-display: clamp(3rem, 7vw + 1.25rem, 7.5rem);
+  --fs-headline: clamp(2.5rem, 4vw + 1.25rem, 5rem);
   --fs-title: clamp(1.25rem, 1vw + 1rem, 1.75rem);
   --fs-body: clamp(1.0625rem, 0.3vw + 0.95rem, 1.1875rem);
   --fs-label: 0.875rem;
@@ -44,7 +45,7 @@
   --space-md: 2rem;
   --space-lg: 3.5rem;
   --space-xl: 6rem;
-  --space-2xl: 9rem;
+  --space-2xl: clamp(4.5rem, 9vw, 8rem);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -73,6 +74,9 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
+  scroll-padding-top: 3.5rem;
+  scrollbar-color: var(--color-accent) var(--color-bg);
+  accent-color: var(--color-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -89,6 +93,11 @@ body {
   font-size: var(--fs-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-bg);
 }
 
 img {
@@ -132,26 +141,6 @@ a {
   .container {
     width: min(100% - 6rem, 78rem);
   }
-}
-
-.eyebrow {
-  font-size: var(--fs-label);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 /* Buttons */
@@ -209,28 +198,7 @@ a {
   outline-offset: 3px;
 }
 
-/* Choreographed reveals — hidden only when JS + motion are both available;
-   see the inline script in Layout.astro head. Content is visible by default. */
-.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(2rem);
-}
-
-.js-reveal .hero__line {
-  opacity: 0;
-  transform: translateY(0.4em);
-}
-
-.js-reveal .hero__foot {
-  opacity: 0;
-  transform: translateY(1rem);
-}
-
-.js-reveal .hero__marquee {
-  opacity: 0;
-}
-
-/* "The Ignition Line": a thin neon rail down the left edge that fills with
+/* "The Ignition Line": a thin white rail down the left edge that fills with
    scroll progress (--scroll, set by the inline script in Layout.astro). */
 .ignition-rail {
   position: fixed;
@@ -249,9 +217,6 @@ a {
   transform-origin: top;
   transform: scaleY(var(--scroll, 0));
   background: var(--color-primary);
-  box-shadow:
-    0 0 6px var(--color-primary),
-    0 0 16px var(--color-primary-glow);
   transition: transform 0.08s linear;
 }
 
