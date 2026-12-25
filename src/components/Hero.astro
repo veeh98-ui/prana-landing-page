@@ -38,8 +38,9 @@ const foto = (w: number) =>
     </h1>
 
     <div class="hero__foot">
-      <p class="hero__lede prose">
-        {c.marca.nombre} · {c.marca.subtitulo}. Xalapa, Veracruz.
+      <p class="hero__lede">
+        <strong>{c.marca.subtitulo}</strong>
+        {c.marca.descripcion}
       </p>
       <div class="hero__actions">
         <a href={site.reservaUrl} class="btn btn-primary">{c.cta.texto}</a>
@@ -141,8 +142,16 @@ const foto = (w: number) =>
 
   .hero__lede {
     max-width: 38ch;
-    font-size: var(--fs-title);
+    text-wrap: balance;
     line-height: 1.4;
+    color: var(--color-accent-2-bright);
+  }
+
+  .hero__lede strong {
+    display: block;
+    font-size: clamp(1.375rem, 1vw + 1.1rem, 2rem);
+    line-height: 1.2;
+    color: var(--color-ink);
   }
 
   .hero__actions {

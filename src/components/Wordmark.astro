@@ -12,5 +12,8 @@ const { class: className } = Astro.props;
   .wordmark {
     width: auto;
     height: var(--logo-alto, 2rem);
+    /* Si falta ancho, se reduce sin deformarse. */
+    object-fit: contain;
+    object-position: left center;
   }
 </style>
