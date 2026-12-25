@@ -6,6 +6,11 @@ const inscripcion = c.planes.find((p) => p.id === 'inscripcion')!;
 const base = c.planes
   .filter((p) => p.id.startsWith('base-'))
   .map((p) => ({ ...p, duracion: p.nombre.split(' · ')[1] ?? p.nombre }));
+// Logos oficiales (versión para fondo oscuro) de wellhub.com y totalpass.com; no redibujar.
+const logos: Record<string, { src: string; w: number; h: number }> = {
+  Wellhub: { src: '/logo-wellhub.svg', w: 1095, h: 214 },
+  TotalPass: { src: '/logo-totalpass.svg', w: 784.55, h: 87.24 },
+};
 const pases = c.planes.filter((p) => ['week-pass', 'drop-in'].includes(p.id));
 ---
 <section class="pricing" id="precios">
@@ -39,7 +44,10 @@ const pases = c.planes.filter((p) => ['week-pass', 'drop-in'].includes(p.id));
           </li>
         ))}
         <li class="passes__partners">
-          <p>También puedes entrenar con <strong>{c.convenios.join(' y ')}</strong>.</p>
+          <p>También puedes entrenar con</p>
+          <div class="partners">
+            {c.convenios.map((n) => <img src={logos[n].src} alt={n} width={logos[n].w} height={logos[n].h} loading="lazy" />)}
+          </div>
         </li>
       </ul>
     </div>
@@ -71,7 +79,10 @@ const pases = c.planes.filter((p) => ['week-pass', 'drop-in'].includes(p.id));
   .passes li:last-child { border-bottom: 1px solid var(--color-line); }
   .pass__name { font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); }
   .pass__note, .passes__partners { color: var(--color-muted); }
-  .passes__partners strong { color: var(--color-ink); }
+  .passes li.passes__partners { flex-wrap: wrap; }
+  .partners { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
+  .partners img { height: 1.625rem; width: auto; }
+  .partners img[alt='TotalPass'] { height: 1rem; } /* sin margen propio: iguala el tamaño visual */
 
   @media (min-width: 64rem) {
     .pricing__grid { grid-template-columns: 7fr 5fr; gap: var(--space-xl); }
