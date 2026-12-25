@@ -5,15 +5,14 @@ const links = [
   { href: '#clases', label: 'Clases' },
   { href: '#horarios', label: 'Horarios' },
   { href: '#precios', label: 'Precios' },
-  { href: '#pr-club', label: 'PR Club' },
   { href: '#location', label: 'Ubicación' },
 ];
 ---
 
 <header class="nav" data-nav>
   <div class="container nav__inner">
-    <a href="#top" class="nav__logo" aria-label="Prana — inicio">
-      <Wordmark class="nav__wordmark" />
+    <a href="#top" class="nav__logo" aria-label="PRANA, inicio">
+      <Wordmark />
     </a>
 
     <nav class="nav__links" aria-label="Principal">
@@ -104,8 +103,7 @@ const links = [
   }
 
   .nav--solid {
-    background: color-mix(in oklch, var(--color-bg) 92%, transparent);
-    backdrop-filter: blur(10px);
+    background: color-mix(in oklch, var(--color-bg) 96%, transparent);
     box-shadow: 0 1px 0 color-mix(in oklch, var(--color-ink) 8%, transparent);
     padding-block: var(--space-2xs);
   }
@@ -114,25 +112,15 @@ const links = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-md);
+    gap: var(--space-xs);
   }
 
   .nav__logo {
+    --logo-alto: 2.125rem;
     display: inline-flex;
     align-items: center;
     text-decoration: none;
     color: var(--color-ink);
-  }
-
-  .nav__wordmark {
-    font-size: 1.35rem;
-  }
-
-  /* Reach for the logo and the Λ peaks catch the neon. */
-  .nav__logo:hover :global(.wordmark__mark),
-  .nav__logo:focus-visible :global(.wordmark__mark) {
-    fill: var(--color-primary);
-    filter: drop-shadow(0 0 0.45rem var(--color-primary-glow));
   }
 
   .nav__links {
@@ -155,15 +143,12 @@ const links = [
   }
 
   .nav__cta {
-    display: none;
-    padding: 0.7em 1.4em;
-    font-size: 0.75rem;
-  }
-
-  @media (min-width: 28rem) {
-    .nav__cta {
-      display: inline-flex;
-    }
+    /* Visible también en celular: la clase gratis siempre queda a un toque. */
+    min-height: 2.75rem;
+    margin-inline-start: auto;
+    padding: 0 1.2em;
+    font-size: 0.8125rem;
+    white-space: nowrap;
   }
 
   .nav__toggle {
@@ -176,7 +161,6 @@ const links = [
     gap: 0.3rem;
     width: 2.75rem;
     height: 2.75rem;
-    margin-inline-start: var(--space-2xs);
     background: transparent;
     border: 1px solid color-mix(in oklch, var(--color-ink) 25%, transparent);
     border-radius: 2px;
@@ -272,6 +256,11 @@ const links = [
   @media (min-width: 64rem) {
     .nav__links {
       display: flex;
+      margin-inline-start: auto;
+    }
+
+    .nav__cta {
+      margin-inline-start: var(--space-md);
     }
 
     .nav__toggle {

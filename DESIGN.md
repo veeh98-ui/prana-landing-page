@@ -16,8 +16,8 @@ PRANA is a coach-led studio: one-hour classes that combine strength and conditio
 **Key characteristics**
 - Near-black surfaces; white carries CTAs and statements; grays carry secondary text, borders and cards.
 - A tall condensed display face (Anton, uppercase) for statements, a clean grotesque (Barlow) for everything functional.
-- The **Λ peak** stays as the brand device: the "A" in the PRΛNA wordmark, the favicon and the hero's oversized PRΛNA.
-- Choreographed scroll reveals via `motion`, always off under `prefers-reduced-motion`.
+- The official logos (`logo-prana.webp`, `isotipo-prana.webp`, originals in `resources/logos/`) are used as supplied, never redrawn: wordmark in nav and footer, the Λ as favicon and as the lit window in the desktop hero.
+- One authored motion: the hero entrance (lines rise, the photo lights up inside the Λ), CSS only and off under `prefers-reduced-motion`. No per-section scroll fades.
 
 It rejects: generic corporate SaaS (blue-and-white, soft rounded cards), boutique-wellness softness (pastels, cream, sand) and macho gym cliches (camo, blood red, aggressive grit).
 
@@ -31,7 +31,7 @@ All tokens are achromatic OKLCH in `src/styles/global.css`.
 | `--color-surface` / `-raised` | `oklch(0.16 / 0.22 0 0)` | Alternating sections, cards, table rows |
 | `--color-ink` | `oklch(0.98 0 0)` | Primary text on dark |
 | `--color-muted` | `oklch(0.70 0 0)` | Secondary text, nav links |
-| `--color-primary` | `oklch(0.98 0 0)` | Primary buttons, the inverted (white) CTA section |
+| `--color-primary` | `oklch(0.98 0 0)` | Primary buttons, the inverted (white) surfaces: today's cell, the Base plan and the CTA band |
 | `--color-accent*`, `--color-accent-2*` | mid to light grays | Borders, chips, subtle highlights |
 
 **Rule:** no hue anywhere. Emphasis comes from white-on-black contrast, inversion (the white CTA band) and outline type (the hero's middle line), not from color.
@@ -47,15 +47,14 @@ Scale tokens: `--fs-display`, `--fs-headline`, `--fs-title`, `--fs-body`, `--fs-
 
 ## 4. Elevation
 
-Mostly flat. Depth comes from surface steps (bg → surface → surface-raised) and thin gray borders. Primary buttons get a soft white ring (`--color-primary-glow`) on hover and focus instead of a drop shadow.
+Flat. Sections alternate bg and surface; content is organized with rules (`--color-line`) and scale, not with bordered cards. Primary buttons get a soft white ring (`--color-primary-glow`) on hover and focus instead of a drop shadow.
 
 ## 5. Components
 
 Astro components in `src/components/`, content from `src/data/contenido.json` (single source) and contact data from `src/data/site.ts`.
 
-- `Nav` (desktop links + mobile overlay with the toggle kept above it), `Hero` (lema + oversized PRΛNA + class marquee), `QueEs` (what PRANA is + "gimnasio tradicional vs PRANA" table), `Clases`, `Schedule` (time blocks + weekly rotation), `Pricing`, `FirstSession` (4 steps), `PRClub`, `FAQ`, `Location`, `CTA` (inverted white band), `Footer`.
-- **`BrandMark.astro`**: the Λ peak SVG, `currentColor`.
-- **`Wordmark.astro`**: PR + Λ + N + Λ. The marks are styled through `.wordmark :global(.wordmark__mark)` because a child component's `<svg>` does not receive this file's scoped styles.
+- `Nav` (desktop links + mobile overlay with the toggle kept above it), `Hero` (lema + Λ window + weekly rotation strip with today inverted), `QueEs` (what PRANA is + "gimnasio tradicional vs PRANA" table), `Clases` (ruled list, Hybrid Training at display size), `Schedule` (time blocks + weekly rotation), `Pricing` (Base as the white panel, passes beside it), `FirstSession` (4 steps), `FAQ` (only what the page does not already answer), `Location`, `CTA` (inverted white band), `Footer`.
+- **`Wordmark.astro`**: the official wordmark image; its height comes from `--logo-alto`.
 
 ## 6. Do's and Don'ts
 
@@ -64,9 +63,11 @@ Astro components in `src/components/`, content from `src/data/contenido.json` (s
 - Keep Anton for statements and Barlow for everything else.
 - Thread the Λ peak through the identity.
 - Use real studio photos; the page should show the actual floor and people.
-- Keep every CTA pointing to the free trial class.
+- Keep every CTA pointing to the free trial class, and keep them few: nav, hero and the closing band. No booking button inside each section.
 
 **Don't**
+- Don't repeat a fact in several sections; say it once where it is needed.
+- Don't go back to grids of identical cards.
 - Don't add accent hues (the old lime/magenta/violet is gone).
 - Don't use pastel, cream or wellness-soft visuals, or macho fitness cliches.
 - Don't put a tiny uppercase eyebrow above every section or number sections 01/02/03.

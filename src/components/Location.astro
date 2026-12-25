@@ -1,31 +1,14 @@
 ---
 import { site } from '../data/site';
-// Dirección real de PRANA Training Studio (Xalapa). Horarios de clase según prana-landing-contenido.
+// Dirección real de PRANA Training Studio (Xalapa).
 const mapsUrl =
   'https://www.google.com/maps/place/Prana+Training+Studio/@19.5196834,-96.8712626,17z/data=!3m1!4b1!4m6!3m5!1s0x85db33aa66db6a45:0x99631d56eac04e24!8m2!3d19.5196834!4d-96.8712626!16s%2Fg%2F11whr4n0v4';
 const instagramUrl = site.instagramUrl;
-const dmUrl = site.instagramDmUrl;
-
-const hours = [
-  { day: 'Mañana', time: '5:00 – 10:00 a.m.' },
-  { day: 'Tarde y noche', time: '5:00 – 9:00 p.m.' },
-  { day: 'Sábado', time: '9:00 y 10:00 a.m.' },
-];
 ---
 
 <section class="location" id="location">
-  <div class="location__media">
-    <img
-      src="/signage-lime.jpg"
-      alt="Letrero de Prana Training Studio: las letras PRΛNA en relieve metálico sobre concreto, iluminadas por un neón verde lima."
-      loading="lazy"
-      width="768"
-      height="768"
-    />
-    <div class="location__scrim"></div>
-  </div>
-
-  <div class="container location__panel" data-reveal>
+  <div class="container location__grid">
+  <div class="location__panel">
     <h2 class="location__heading">Dónde entrenamos.</h2>
 
     <dl class="location__details">
@@ -38,61 +21,49 @@ const hours = [
         </dd>
       </div>
       <div>
-        <dt>Horario de clases</dt>
+        <dt>Instagram</dt>
         <dd>
-          <ul class="location__hours">
-            {hours.map((h) => (
-              <li><span>{h.day}</span><span>{h.time}</span></li>
-            ))}
-          </ul>
-        </dd>
-      </div>
-      <div>
-        <dt>Contacto</dt>
-        <dd>
-          <a href={instagramUrl} target="_blank" rel="noopener">@pranaxl</a><br />
-          <a href={dmUrl} target="_blank" rel="noopener">Mensaje directo</a>
+          <a href={instagramUrl} target="_blank" rel="noopener">@pranaxl</a>
         </dd>
       </div>
     </dl>
 
     <a href={mapsUrl} target="_blank" rel="noopener" class="btn btn-primary location__cta">Cómo llegar</a>
   </div>
+  <img
+    class="location__photo"
+    src="/letrero.webp"
+    alt="Letrero de Prana Training Studio: las letras PRΛNA y la Λ en relieve metálico sobre concreto."
+    loading="lazy"
+    width="1024"
+    height="820"
+  />
+  </div>
 </section>
 
 <style>
   .location {
-    position: relative;
-    min-height: 36rem;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    isolation: isolate;
+    padding-block: var(--space-2xl);
+    background: var(--color-surface);
   }
 
-  .location__media {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+  .location__grid {
+    display: grid;
+    gap: var(--space-lg);
+    align-items: center;
   }
 
-  .location__media img {
+  .location__photo {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
-    filter: grayscale(1) contrast(1.05);
+    height: auto;
+    border-radius: 2px;
   }
 
-  .location__scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, var(--color-bg) 15%, color-mix(in oklch, var(--color-bg) 35%, transparent) 60%, color-mix(in oklch, var(--color-bg) 60%, transparent) 100%);
-  }
-
-  .location__panel {
-    padding-block: var(--space-xl);
-    max-width: 36rem;
+  @media (min-width: 64rem) {
+    .location__grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-xl);
+    }
   }
 
   .location__heading {
@@ -107,21 +78,21 @@ const hours = [
   }
 
   .location__details dt {
-    font-weight: 700;
-    color: var(--color-accent-bright);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: var(--fs-label);
-    margin-bottom: var(--space-2xs);
+    color: var(--color-muted);
+    margin-bottom: var(--space-3xs);
   }
 
   .location__details dd {
     margin: 0;
     color: var(--color-ink);
-    font-size: var(--fs-body);
+    font-size: var(--fs-title);
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .location__details a {
+    display: inline-block;
+    padding-block: 0.3rem;
     text-decoration: none;
     border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 30%, transparent);
     transition: border-color var(--duration-fast) var(--ease-out-quart);
@@ -130,26 +101,5 @@ const hours = [
   .location__details a:hover,
   .location__details a:focus-visible {
     border-color: var(--color-ink);
-  }
-
-  .location__hours {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-2xs);
-  }
-
-  .location__hours li {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-md);
-    max-width: 26rem;
-    border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
-    padding-bottom: var(--space-3xs);
-  }
-
-  .location__hours li span:last-child {
-    color: var(--color-muted);
   }
 </style>

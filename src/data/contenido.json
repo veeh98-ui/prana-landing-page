@@ -1,12 +1,11 @@
 {
   "marca": {
     "nombre": "PRANA Training Studio",
-    "subtitulo": "Hybrid Training · fuerza + acondicionamiento físico",
     "lema": "Look strong. Feel strong. Be ready."
   },
   "cta": {
     "texto": "Reserva tu clase muestra gratis",
-    "destino": "Link del perfil de Instagram (@pranaxl)"
+    "destino": "Mensaje directo de Instagram (@pranaxl); horario de la página cuando se active la reserva"
   },
   "contacto": {
     "instagram": "@pranaxl",
@@ -35,7 +34,7 @@
     {
       "n": 1,
       "titulo": "Clase muestra gratis",
-      "texto": "Regístrate en el link del perfil de Instagram, prueba una clase sin costo y firma tu consentimiento informado."
+      "texto": "Prueba una clase sin costo y firma tu consentimiento informado."
     },
     {
       "n": 2,
@@ -128,7 +127,7 @@
       "id": "clase-muestra",
       "nombre": "Clase muestra",
       "precio_mxn": 0,
-      "nota": "Gratis. Registro en el link del perfil de Instagram"
+      "nota": "Gratis"
     }
   ],
   "convenios": [
@@ -139,83 +138,26 @@
     "apertura": "24 horas antes de la clase",
     "cancelacion_sin_penalizacion": "hasta 30 minutos antes"
   },
-  "pr_club": {
-    "nombre": "PR Club 2026",
-    "descripcion": "Ticket de retos con stickers. Cada reto lo verifica un coach; el ticket es personal e intransferible.",
-    "niveles": {
-      "Starter": [
-        "Training Buddy",
-        "Loyalty",
-        "2K Row Engine Test"
-      ],
-      "Challenger": [
-        "Strict Push-Up",
-        "5AM Club",
-        "PRANA Hike",
-        "5K Finisher"
-      ],
-      "Elite": [
-        "First Pull Up",
-        "HYROX Finisher",
-        "Unbroken"
-      ]
-    },
-    "stickers_total": 15,
-    "premios": [
-      {
-        "nombre": "Loyalty",
-        "detalle": "6 mensualidades consecutivas: 50% de descuento en el 7º mes (primeras 20 personas)."
-      },
-      {
-        "nombre": "Reward",
-        "detalle": "Completa los 4 retos Challenger y gana un premio de una marca aliada."
-      },
-      {
-        "nombre": "Elite",
-        "detalle": "Completa 1 reto Elite y gana merch de PRANA o un premio mayor de una marca aliada."
-      },
-      {
-        "nombre": "Premio mayor",
-        "detalle": "Las primeras 20 personas que llenen el ticket completo (15/15)."
-      }
-    ]
-  },
   "faq": [
     [
-      "¿Puedo probar antes de inscribirme?",
-      "Sí. La clase muestra es gratis y te registras en el link del perfil de Instagram."
-    ],
-    [
       "¿Necesito experiencia?",
-      "No. Cada clase la guía un coach."
+      "No. El coach te explica la técnica de cada ejercicio y adapta la progresión a tu nivel desde la primera clase."
     ],
     [
-      "¿Cuánto dura una clase?",
-      "1 hora."
+      "¿Qué debo llevar?",
+      "Ropa deportiva y una toalla para el sudor. Llega 10 minutos antes de tu clase. No contamos con estacionamiento, regaderas ni lockers."
     ],
     [
-      "¿Cuándo son las clases?",
-      "De 5:00 a 10:00 a.m. y de 5:00 a 9:00 p.m."
-    ],
-    [
-      "¿Cuánto cuesta?",
-      "Base $900 al mes, $2,500 por 3 meses o $4,800 por 6 meses. Week Pass $625 y Drop In $150. Inscripción $400, pago único, solo con plan Base."
+      "¿Puedo entrenar si tengo una lesión o estoy embarazada?",
+      "Platícalo con el coach antes de tu clase. Juntos evalúan tu situación para definir cómo proceder."
     ],
     [
       "¿Puedo ir solo un día?",
-      "Sí, con Drop In ($150) o con Week Pass ($625) para 5 días hábiles seguidos."
-    ],
-    [
-      "¿Cómo reservo y cómo cancelo?",
-      "Las reservas abren 24 horas antes. Puedes cancelar sin penalización hasta 30 minutos antes."
+      "Sí. El Drop In cuesta $150 y es válido por una clase. Si vienes varios días, el Week Pass cuesta $625 por 5 días hábiles seguidos. Ninguno requiere inscripción."
     ],
     [
       "¿Aceptan Wellhub o TotalPass?",
-      "Sí."
-    ],
-    [
-      "¿Dónde están?",
-      "Paseo de los Alpes 31, Xalapa, Veracruz."
+      "Sí, aceptamos ambos y no necesitas contratar un plan de PRANA. La membresía se contrata directamente con Wellhub o TotalPass."
     ]
   ]
 }

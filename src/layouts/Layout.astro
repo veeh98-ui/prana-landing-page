@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import antonUrl from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import barlowUrl from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
 import { site } from '../data/site';
 
 interface Props {
@@ -8,7 +10,7 @@ interface Props {
 }
 
 const {
-  title = 'PRANA Training Studio — Hybrid Training en Xalapa',
+  title = 'PRANA Training Studio: Hybrid Training en Xalapa',
   description = 'PRANA es un estudio de entrenamiento en Xalapa: clases guiadas de 1 hora que combinan fuerza y acondicionamiento. Look strong. Feel strong. Be ready. Reserva tu clase muestra gratis.',
 } = Astro.props;
 
@@ -35,9 +37,12 @@ const jsonLd = {
 <html lang="es-MX">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="preload" href={antonUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={barlowUrl} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0f0f0f" />
@@ -46,18 +51,12 @@ const jsonLd = {
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/signage-lime.jpg', site.url).href} />
+    <meta property="og:image" content={new URL('/og.jpg', site.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <title>{title}</title>
-    <script is:inline>
-      // Synchronous, before paint: only hide [data-reveal] elements (for the
-      // choreographed entrance/scroll reveals) when motion is enabled.
-      // Without this class, everything is visible by default.
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('js-reveal');
-      }
-    </script>
   </head>
   <body>
     <a href="#main" class="skip-link">Saltar al contenido</a>

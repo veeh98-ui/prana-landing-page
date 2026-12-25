@@ -12,7 +12,7 @@ People in Xalapa who want to get stronger, healthier or look better, from comple
 
 prana-xlp.com is the landing page for PRANA Training Studio, a coach-led studio in Xalapa, Veracruz. Classes last one hour and are always guided by a coach, with weekly team programming. The flagship class is **Hybrid Training** (strength first, then metabolic conditioning), alongside Upper Strength, Lower Strength and HYROX Engine.
 
-The page's one job is to **get visitors to book a free trial class** (clase muestra gratis). For now booking happens through the link in the @pranaxl Instagram profile; there is no form, WhatsApp or phone on the page. Supporting goals: explain what PRANA is versus a traditional gym, and answer the practical questions (schedule, prices, how to start, location).
+The page's one job is to **get visitors to book a free trial class** (clase muestra gratis). For now booking happens by Instagram direct message to @pranaxl (never "the link in the profile": that link is this page); when the live schedule is turned on, booking happens in Horarios; there is no form, WhatsApp or phone on the page. Supporting goals: explain what PRANA is versus a traditional gym, and answer the practical questions (schedule, prices, how to start, location).
 
 All copy lives in `src/data/contenido.json`. Exact class times will later come from the PRANA app (live calendar and direct trial booking are planned for a later phase).
 

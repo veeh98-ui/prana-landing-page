@@ -1,32 +1,26 @@
 ---
-import c from '../data/contenido.json';
-import { site } from '../data/site';
+import { site, reservaEnLinea } from '../data/site';
 ---
 
 <section class="cta" id="join">
   <div class="container cta__inner">
-    <h2 class="cta__heading" data-reveal>Reserva tu clase<br />muestra gratis.</h2>
-    <p class="cta__lede prose" data-reveal>{c.pasos[0].texto}</p>
-    <div class="cta__actions" data-reveal>
-      <a href={site.instagramUrl} target="_blank" rel="noopener" class="btn cta__btn-primary">{c.cta.texto}</a>
-      <a href={site.instagramDmUrl} target="_blank" rel="noopener" class="btn cta__btn-ghost">Escríbenos {site.instagramHandle}</a>
-    </div>
+    <h2 class="cta__heading">Reserva tu clase<br />muestra gratis.</h2>
+    <p class="cta__lede prose">
+      {reservaEnLinea
+        ? 'Elige el día y la hora que te acomoden.'
+        : 'Escríbenos por mensaje directo en Instagram.'}
+    </p>
+    <a href={site.reservaUrl} class="btn cta__btn">
+      {reservaEnLinea ? 'Ver horarios' : `Escribir a ${site.instagramHandle}`}
+    </a>
   </div>
 </section>
 
 <style>
   .cta { background: var(--color-primary); color: var(--color-bg); padding-block: var(--space-2xl); }
-  .cta__inner { max-width: 48rem; }
   .cta__heading { font-size: var(--fs-display); margin-bottom: var(--space-md); color: var(--color-bg); }
-  .cta__lede { font-size: var(--fs-title); color: color-mix(in oklch, var(--color-bg) 80%, transparent); margin-bottom: var(--space-lg); }
-  .cta__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-  .cta__btn-primary, .cta__btn-ghost {
-    font-family: var(--font-body); font-weight: 700; font-size: var(--fs-label); letter-spacing: 0.04em;
-    text-transform: uppercase; text-decoration: none; padding: 1.05em 2.2em; border: 2px solid transparent; border-radius: 2px;
-    transition: background-color var(--duration-fast) var(--ease-out-quart), border-color var(--duration-fast) var(--ease-out-quart);
-  }
-  .cta__btn-primary { background: var(--color-bg); color: var(--color-primary); }
-  .cta__btn-primary:hover, .cta__btn-primary:focus-visible { background: var(--color-surface); }
-  .cta__btn-ghost { background: transparent; color: var(--color-bg); border-color: color-mix(in oklch, var(--color-bg) 40%, transparent); }
-  .cta__btn-ghost:hover, .cta__btn-ghost:focus-visible { border-color: var(--color-bg); background: color-mix(in oklch, var(--color-bg) 10%, transparent); }
+  .cta__lede { max-width: 44ch; font-size: var(--fs-title); color: color-mix(in oklch, var(--color-bg) 80%, transparent); margin-bottom: var(--space-lg); }
+  .cta :focus-visible { outline-color: var(--color-bg); }
+  .cta__btn { background: var(--color-bg); color: var(--color-primary); }
+  .cta__btn:hover, .cta__btn:focus-visible { background: var(--color-surface-raised); }
 </style>
