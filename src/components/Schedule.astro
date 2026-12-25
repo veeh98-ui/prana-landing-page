@@ -1,10 +1,10 @@
 ---
 import c from '../data/contenido.json';
-import { site, reservaEnLinea, proyectoHorario, avisoPrivacidad } from '../data/site';
+import { site, reservaEnLinea, proyectoHorario, avisoPrivacidad, configFirebase } from '../data/site';
 const h = c.horarios;
-const conReserva = reservaEnLinea && !!avisoPrivacidad;
+const conReserva = reservaEnLinea && !!avisoPrivacidad && !!configFirebase.recaptcha;
 ---
-<section class="schedule" id="horarios" data-proyecto={proyectoHorario || undefined} data-reserva={conReserva ? '' : undefined}>
+<section class="schedule" id="horarios" data-proyecto={proyectoHorario || undefined} data-reserva={conReserva ? JSON.stringify(configFirebase) : undefined}>
   <div class="container">
     <h2 class="schedule__heading">Horarios.</h2>
     <div id="en-vivo" hidden>
@@ -60,7 +60,7 @@ const conReserva = reservaEnLinea && !!avisoPrivacidad;
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting)) return;
       observer.disconnect();
-      import('../horario').then(m => m.iniciar(proyecto, origen, 'reserva' in seccion.dataset)).catch(() => {});
+      import('../horario').then(m => m.iniciar(proyecto, origen, seccion.dataset.reserva && JSON.parse(seccion.dataset.reserva))).catch(() => {});
     }, { rootMargin: '600px 0px' });
     observer.observe(seccion);
   }

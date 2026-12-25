@@ -13,12 +13,11 @@ const DIA = 86400000;
 
 // El horario es de lectura pública y solo necesita el proyecto. La reserva necesita además
 // el interruptor, el aviso de privacidad y App Check; sin ellos el horario solo se consulta.
-export function iniciar(proyecto: string, origen: Record<string,string>, reservaEncendida: boolean) {
-  const env = import.meta.env;
-  const conReserva = reservaEncendida && !!env.PUBLIC_RECAPTCHA_SITE_KEY;
-  const app = initializeApp({apiKey:env.PUBLIC_FIREBASE_API_KEY, appId:env.PUBLIC_FIREBASE_APP_ID,
-    projectId:proyecto, authDomain:env.PUBLIC_FIREBASE_AUTH_DOMAIN});
-  if (conReserva) initializeAppCheck(app, {provider:new ReCaptchaEnterpriseProvider(env.PUBLIC_RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled:true});
+type Config = { apiKey: string; appId: string; authDomain?: string; recaptcha: string };
+export function iniciar(proyecto: string, origen: Record<string,string>, reserva?: Config) {
+  const conReserva = !!reserva;
+  const app = initializeApp({projectId:proyecto, apiKey:reserva?.apiKey, appId:reserva?.appId, authDomain:reserva?.authDomain});
+  if (reserva) initializeAppCheck(app, {provider:new ReCaptchaEnterpriseProvider(reserva.recaptcha), isTokenAutoRefreshEnabled:true});
   const reservar = httpsCallable(getFunctions(app,'us-south1'),'reservarClaseMuestra');
   const vivo = document.getElementById('en-vivo')!;
   const fijo = document.getElementById('fijo')!;

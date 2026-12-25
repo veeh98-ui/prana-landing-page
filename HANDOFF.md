@@ -33,12 +33,12 @@ npm run build    # debe terminar en verde
 
 ## Horario en vivo y clase muestra (#186)
 
-El horario y la reserva se activan por separado. El horario en vivo solo necesita el proyecto de Firebase: en Cloudflare Pages las ramas distintas de `main` leen `prana-training-dev` sin configurar nada; en producción sigue el horario fijo hasta definir PUBLIC_FIREBASE_PROJECT_ID. Sin las variables de reserva, las clases se muestran solo como consulta.
+El horario y la reserva se activan por separado. El horario en vivo solo necesita el proyecto de Firebase: en Cloudflare Pages las ramas distintas de `main` leen `prana-training-dev` sin configurar nada; en producción sigue el horario fijo hasta definir PUBLIC_FIREBASE_PROJECT_ID. En producción, sin las variables de reserva las clases se muestran solo como consulta.
 
 El formulario solicita nombre, correo y aceptación del aviso de privacidad. Incluye una casilla oculta contra spam. La llamada envía exactamente nombre, email, privacidad, web, origen y sessionId. El servidor rechaza cualquier campo adicional.
 
 Revisar primero el PR de la app. Hasta el corte con CrossHero dejar PUBLIC_RESERVA_MUESTRA sin definir. El horario fijo y el enlace de Instagram también sirven de respaldo sin conexión.
 
-Para reservar en las vistas previas configurar en Cloudflare Pages (proyecto `prana-landing`, Settings > Variables and secrets) PUBLIC_RESERVA_MUESTRA=on, PUBLIC_RECAPTCHA_SITE_KEY (Enterprise), PUBLIC_FIREBASE_API_KEY y PUBLIC_FIREBASE_APP_ID; el proyecto y el aviso de privacidad de pruebas ya están en `src/data/site.ts`. En `main` esas variables no encienden nada mientras falte PUBLIC_FIREBASE_PROJECT_ID. En producción hacen falta además PUBLIC_FIREBASE_PROJECT_ID, PUBLIC_FIREBASE_AUTH_DOMAIN y PUBLIC_AVISO_PRIVACIDAD (URL aprobada). Son valores públicos de Cloudflare Pages. Nunca colocar secretos de servidor. El SDK se importa al entrar en Horarios. Los UTM permanecen en la pestaña.
+Las vistas previas reservan contra `prana-training-dev` sin variables: sus identificadores públicos están en `src/data/firebase-dev.json` (Víctor lo autorizó el 24-dic; las variables de Cloudflare Pages no llegan a las vistas previas). En producción hacen falta PUBLIC_RESERVA_MUESTRA=on, PUBLIC_FIREBASE_PROJECT_ID, PUBLIC_FIREBASE_APP_ID, PUBLIC_FIREBASE_AUTH_DOMAIN, PUBLIC_FIREBASE_API_KEY, PUBLIC_RECAPTCHA_SITE_KEY (Enterprise) y PUBLIC_AVISO_PRIVACIDAD (URL aprobada); antes del corte, reemplazar las cuatro de prueba que quedaron en el proyecto `prana-landing`. Nunca colocar secretos de servidor. El SDK se importa al entrar en Horarios. Los UTM permanecen en la pestaña.
 
 Validar con datos sintéticos en dev tras autorización de Víctor. Abrir la misma sesión en la app y en dos pestañas, reservar el último lugar y confirmar el cambio en ambas, cancelar por correo y verificar la lista de espera. Probar también teclado, lector de pantalla y desconexión. Publicación y activación requieren decisiones independientes.
