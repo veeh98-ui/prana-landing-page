@@ -2,10 +2,6 @@
 const INSTAGRAM_USER = 'pranaxl';
 const INSTAGRAM_DM = `https://ig.me/m/${INSTAGRAM_USER}`;
 
-// Con la reserva en línea encendida (#186) la clase muestra se reserva en Horarios;
-// mientras siga apagada, por mensaje directo. Nunca mandar al link del perfil: es esta página.
-export const reservaEnLinea = import.meta.env.PUBLIC_RESERVA_MUESTRA === 'on';
-
 // Proyecto de Firebase del que se lee el horario público de la app. En Cloudflare, las vistas
 // previas (toda rama que no sea main) usan el de pruebas; producción sigue con el horario fijo
 // hasta definir PUBLIC_FIREBASE_PROJECT_ID.
@@ -19,6 +15,11 @@ export const proyectoHorario: string =
 export const avisoPrivacidad: string =
   import.meta.env.PUBLIC_AVISO_PRIVACIDAD ||
   (vistaPrevia ? 'https://prana-training-dev.web.app/privacidad' : '');
+
+// Con la reserva en línea encendida (#186) la clase muestra se reserva en Horarios;
+// mientras siga apagada, por mensaje directo. Nunca mandar al link del perfil: es esta página.
+// Exige un proyecto: en main no se enciende por variables pensadas para las vistas previas.
+export const reservaEnLinea = !!proyectoHorario && import.meta.env.PUBLIC_RESERVA_MUESTRA === 'on';
 
 export const site = {
   name: 'Prana Training Studio',
