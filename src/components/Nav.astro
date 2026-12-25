@@ -11,8 +11,8 @@ const links = [
 
 <header class="nav" data-nav>
   <div class="container nav__inner">
-    <a href="#top" class="nav__logo" aria-label="Prana, inicio">
-      <Wordmark class="nav__wordmark" />
+    <a href="#top" class="nav__logo" aria-label="PRANA, inicio">
+      <Wordmark />
     </a>
 
     <nav class="nav__links" aria-label="Principal">
@@ -116,21 +116,11 @@ const links = [
   }
 
   .nav__logo {
+    --logo-alto: 2.125rem;
     display: inline-flex;
     align-items: center;
     text-decoration: none;
     color: var(--color-ink);
-  }
-
-  .nav__wordmark {
-    font-size: 1.35rem;
-  }
-
-  /* Reach for the logo and the Λ peaks light up. */
-  .nav__logo:hover :global(.wordmark__mark),
-  .nav__logo:focus-visible :global(.wordmark__mark) {
-    fill: var(--color-primary);
-    filter: drop-shadow(0 0 0.45rem var(--color-primary-glow));
   }
 
   .nav__links {

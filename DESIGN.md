@@ -16,8 +16,8 @@ PRANA is a coach-led studio: one-hour classes that combine strength and conditio
 **Key characteristics**
 - Near-black surfaces; white carries CTAs and statements; grays carry secondary text, borders and cards.
 - A tall condensed display face (Anton, uppercase) for statements, a clean grotesque (Barlow) for everything functional.
-- The **Λ peak** stays as the brand device: the "A" in the PRΛNA wordmark, the favicon and the hero's wall-scale Λ outline (desktop).
-- One authored motion: the hero entrance (lines rise, the Λ draws itself), CSS only and off under `prefers-reduced-motion`. No per-section scroll fades.
+- The official logos (`logo-prana.webp`, `isotipo-prana.webp`, originals in `resources/logos/`) are used as supplied, never redrawn: wordmark in nav and footer, the Λ as favicon and as the lit window in the desktop hero.
+- One authored motion: the hero entrance (lines rise, the photo lights up inside the Λ), CSS only and off under `prefers-reduced-motion`. No per-section scroll fades.
 
 It rejects: generic corporate SaaS (blue-and-white, soft rounded cards), boutique-wellness softness (pastels, cream, sand) and macho gym cliches (camo, blood red, aggressive grit).
 
@@ -53,9 +53,8 @@ Flat. Sections alternate bg and surface; content is organized with rules (`--col
 
 Astro components in `src/components/`, content from `src/data/contenido.json` (single source) and contact data from `src/data/site.ts`.
 
-- `Nav` (desktop links + mobile overlay with the toggle kept above it), `Hero` (lema + Λ outline + weekly rotation strip with today inverted), `QueEs` (what PRANA is + "gimnasio tradicional vs PRANA" table), `Clases` (ruled list, Hybrid Training at display size), `Schedule` (time blocks + weekly rotation), `Pricing` (Base as the white panel, passes beside it), `FirstSession` (4 steps), `FAQ` (only what the page does not already answer), `Location`, `CTA` (inverted white band), `Footer`.
-- **`BrandMark.astro`**: the Λ peak SVG, `currentColor`.
-- **`Wordmark.astro`**: PR + Λ + N + Λ. The marks are styled through `.wordmark :global(.wordmark__mark)` because a child component's `<svg>` does not receive this file's scoped styles.
+- `Nav` (desktop links + mobile overlay with the toggle kept above it), `Hero` (lema + Λ window + weekly rotation strip with today inverted), `QueEs` (what PRANA is + "gimnasio tradicional vs PRANA" table), `Clases` (ruled list, Hybrid Training at display size), `Schedule` (time blocks + weekly rotation), `Pricing` (Base as the white panel, passes beside it), `FirstSession` (4 steps), `FAQ` (only what the page does not already answer), `Location`, `CTA` (inverted white band), `Footer`.
+- **`Wordmark.astro`**: the official wordmark image; its height comes from `--logo-alto`.
 
 ## 6. Do's and Don'ts
 

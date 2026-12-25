@@ -5,8 +5,8 @@ const year = new Date().getFullYear();
 
 <footer class="footer">
   <div class="container footer__inner">
-    <a href="#top" class="footer__logo" aria-label="Prana, inicio">
-      <Wordmark class="footer__wordmark" />
+    <a href="#top" class="footer__logo" aria-label="PRANA, inicio">
+      <Wordmark />
     </a>
 
     <p class="footer__meta">
@@ -36,20 +36,11 @@ const year = new Date().getFullYear();
   }
 
   .footer__logo {
+    --logo-alto: 2.25rem;
     display: inline-flex;
     align-items: center;
     text-decoration: none;
     color: var(--color-ink);
-  }
-
-  .footer__wordmark {
-    font-size: 1.2rem;
-  }
-
-  .footer__logo:hover :global(.wordmark__mark),
-  .footer__logo:focus-visible :global(.wordmark__mark) {
-    fill: var(--color-primary);
-    filter: drop-shadow(0 0 0.45rem var(--color-primary-glow));
   }
 
   .footer__social {

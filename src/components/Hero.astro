@@ -28,9 +28,7 @@ const foto = (w: number) =>
     <div class="hero__scrim"></div>
   </div>
 
-  <svg class="hero__peak" viewBox="7 11 86 78" aria-hidden="true">
-    <path d="M46 12 H54 L92 88 H72 L50 46 L28 88 H8 Z" pathLength="1" />
-  </svg>
+  <div class="hero__peak" aria-hidden="true"></div>
 
   <div class="container hero__content">
     <h1 class="hero__title" lang="en">
@@ -98,7 +96,7 @@ const foto = (w: number) =>
       linear-gradient(to right, color-mix(in oklch, var(--color-bg) 60%, transparent), transparent 75%);
   }
 
-  /* La Λ del estudio, a escala de muro: se traza sola al cargar. */
+  /* El isotipo oficial como ventana: dentro de él la foto se ve iluminada. */
   .hero__peak {
     display: none;
     position: absolute;
@@ -106,10 +104,10 @@ const foto = (w: number) =>
     bottom: 14rem;
     right: max(3rem, calc((100vw - 78rem) / 2));
     height: min(58svh, 34vw);
-    fill: none;
-    stroke: var(--color-ink);
-    stroke-width: 0.25;
-    opacity: 0.55;
+    aspect-ratio: 1200 / 1105;
+    background: color-mix(in oklch, var(--color-ink) 20%, transparent);
+    backdrop-filter: brightness(2.2);
+    mask: url('/isotipo-prana.webp') center / contain no-repeat;
     pointer-events: none;
   }
 
@@ -227,8 +225,8 @@ const foto = (w: number) =>
     .hero__line:nth-child(3) { animation-delay: 0.2s; }
     .hero__foot { animation-delay: 0.35s; }
 
-    .hero__peak path {
-      animation: hero-draw 2s var(--ease-out-quart) 0.3s backwards;
+    .hero__peak {
+      animation: hero-light 1.6s var(--ease-out-quart) 0.4s backwards;
     }
   }
 
@@ -236,8 +234,7 @@ const foto = (w: number) =>
     from { opacity: 0; transform: translateY(0.35em); }
   }
 
-  @keyframes hero-draw {
-    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
-    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  @keyframes hero-light {
+    from { background-color: transparent; backdrop-filter: brightness(1); }
   }
 </style>

@@ -6,6 +6,14 @@ const INSTAGRAM_DM = `https://ig.me/m/${INSTAGRAM_USER}`;
 // mientras siga apagada, por mensaje directo. Nunca mandar al link del perfil: es esta página.
 export const reservaEnLinea = import.meta.env.PUBLIC_RESERVA_MUESTRA === 'on';
 
+// Proyecto de Firebase del que se lee el horario público de la app. En Cloudflare, las vistas
+// previas (toda rama que no sea main) usan el de pruebas; producción sigue con el horario fijo
+// hasta definir PUBLIC_FIREBASE_PROJECT_ID.
+const ramaCloudflare = process.env.CF_PAGES_BRANCH;
+export const proyectoHorario: string =
+  import.meta.env.PUBLIC_FIREBASE_PROJECT_ID ||
+  (ramaCloudflare && ramaCloudflare !== 'main' ? 'prana-training-dev' : '');
+
 export const site = {
   name: 'Prana Training Studio',
   url: 'https://prana-xlp.com',

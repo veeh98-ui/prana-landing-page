@@ -1,14 +1,14 @@
 ---
 import c from '../data/contenido.json';
-import { site, reservaEnLinea } from '../data/site';
+import { site, reservaEnLinea, proyectoHorario } from '../data/site';
 const h = c.horarios;
 ---
-<section class="schedule" id="horarios">
+<section class="schedule" id="horarios" data-proyecto={proyectoHorario || undefined}>
   <div class="container">
     <h2 class="schedule__heading">Horarios.</h2>
     <div id="en-vivo" hidden>
       <div id="dias" role="group" aria-label="Día de clase"></div>
-      <div id="clases-vivas"></div>
+      <ul id="clases-vivas"></ul>
       <form id="muestra" hidden>
         <h3 tabindex="-1"></h3>
         <label>Nombre <input name="nombre" autocomplete="name" required minlength="2" maxlength="80" /></label>
@@ -45,7 +45,9 @@ const h = c.horarios;
   </div>
 </section>
 <script>
-  if (import.meta.env.PUBLIC_RESERVA_MUESTRA === 'on') {
+  const seccion = document.getElementById('horarios')!;
+  const proyecto = seccion.dataset.proyecto;
+  if (proyecto) {
     const params = new URLSearchParams(location.search);
     const origen: Record<string,string> = {};
     try {
@@ -57,9 +59,9 @@ const h = c.horarios;
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting)) return;
       observer.disconnect();
-      import('../horario').then(m => m.iniciar(origen)).catch(() => {});
-    });
-    observer.observe(document.getElementById('horarios')!);
+      import('../horario').then(m => m.iniciar(proyecto, origen)).catch(() => {});
+    }, { rootMargin: '600px 0px' });
+    observer.observe(seccion);
   }
 </script>
 <style is:global>
@@ -71,7 +73,19 @@ const h = c.horarios;
   #en-vivo button:disabled { color:var(--color-accent-bright); border-color:var(--color-line); cursor:default; }
   #en-vivo button[aria-pressed=true], #en-vivo #muestra button { color:var(--color-bg); background:var(--color-ink); }
   #clases-vivas, #muestra, #muestra label:not(:has([type=checkbox])) { display:grid; gap:.6rem; }
-  #clases-vivas button { text-align:left; }
+  #clases-vivas { list-style:none; margin:0; padding:0; gap:0; border-bottom:1px solid var(--color-line); }
+  #clases-vivas li { border-top:1px solid var(--color-line); padding-block:var(--space-sm); }
+  #clases-vivas li:has(button) { padding-block:var(--space-3xs); }
+  #clases-vivas .clase { display:grid; grid-template-columns:minmax(7.5rem,auto) 1fr; align-items:center; column-gap:var(--space-md); width:100%; text-align:left; }
+  #en-vivo #clases-vivas button { background:transparent; border-color:transparent; padding-inline:var(--space-xs); }
+  #en-vivo #clases-vivas button:hover:not(:disabled) { background:var(--color-surface-raised); }
+  .clase__hora { font-family:var(--font-display); font-size:clamp(1.75rem,2vw + 1rem,2.75rem); line-height:1.1; text-transform:uppercase; white-space:nowrap; grid-row:span 2; }
+  .clase__programa { font-weight:700; font-size:var(--fs-title); line-height:1.25; }
+  .clase__detalle { color:var(--color-accent-bright); font-weight:400; }
+  @media (min-width:48rem) {
+    #clases-vivas .clase { grid-template-columns:14rem 1fr auto; }
+    .clase__hora { grid-row:auto; }
+  }
   #muestra { max-width:32rem; margin-block:2rem; }
   #muestra input { min-width:0; }
   #horarios a { text-decoration:underline; }

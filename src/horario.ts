@@ -7,15 +7,18 @@ type Clase = { sesionId:string; programa:string; hora:string; estado:string; abr
 const zona = 'America/Mexico_City';
 const dia = (ms:number) => Number(new Date(ms).toLocaleDateString('sv-SE', {timeZone:zona}).replaceAll('-',''));
 const etiqueta = (ms:number) => new Date(ms).toLocaleDateString('es-MX', {weekday:'short', day:'numeric', timeZone:zona});
-const hora = (ms:number) => new Date(ms).toLocaleTimeString('es-MX', {hour:'2-digit',minute:'2-digit',timeZone:zona});
+const hora = (ms:number) => new Date(ms).toLocaleTimeString('es-MX', {hour:'numeric',minute:'2-digit',hour12:true,timeZone:zona});
+const span = (clase:string, texto:string) => Object.assign(document.createElement('span'), {className:clase, textContent:texto});
 const DIA = 86400000;
 
-export function iniciar(origen: Record<string,string>) {
+// El horario es de lectura pública y solo necesita el proyecto. La reserva necesita además
+// el interruptor, el aviso de privacidad y App Check; sin ellos el horario solo se consulta.
+export function iniciar(proyecto: string, origen: Record<string,string>) {
   const env = import.meta.env;
-  if (!env.PUBLIC_AVISO_PRIVACIDAD || !env.PUBLIC_RECAPTCHA_SITE_KEY) return;
+  const conReserva = env.PUBLIC_RESERVA_MUESTRA === 'on' && !!env.PUBLIC_AVISO_PRIVACIDAD && !!env.PUBLIC_RECAPTCHA_SITE_KEY;
   const app = initializeApp({apiKey:env.PUBLIC_FIREBASE_API_KEY, appId:env.PUBLIC_FIREBASE_APP_ID,
-    projectId:env.PUBLIC_FIREBASE_PROJECT_ID, authDomain:env.PUBLIC_FIREBASE_AUTH_DOMAIN});
-  initializeAppCheck(app, {provider:new ReCaptchaEnterpriseProvider(env.PUBLIC_RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled:true});
+    projectId:proyecto, authDomain:env.PUBLIC_FIREBASE_AUTH_DOMAIN});
+  if (conReserva) initializeAppCheck(app, {provider:new ReCaptchaEnterpriseProvider(env.PUBLIC_RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled:true});
   const reservar = httpsCallable(getFunctions(app,'us-south1'),'reservarClaseMuestra');
   const vivo = document.getElementById('en-vivo')!;
   const fijo = document.getElementById('fijo')!;
@@ -24,7 +27,7 @@ export function iniciar(origen: Record<string,string>) {
   const formulario = document.querySelector<HTMLFormElement>('#muestra')!;
   const mensaje = document.getElementById('mensaje')!;
   const agenda = new Map<number, Clase[]>();
-  let elegido = dia(Date.now());
+  let elegido = 0; // 0: el visitante aún no elige; se abre el primer día con clases por venir.
   let sessionId = '';
   let diasMostrados = '';
   let clasesMostradas = '';
@@ -34,45 +37,57 @@ export function iniciar(origen: Record<string,string>) {
       const fecha = ahora + i * DIA;
       return { id: dia(fecha), texto: i ? etiqueta(fecha) : 'Hoy' };
     });
-    if (!fechas.some(f => f.id === elegido)) elegido = dia(ahora);
+    const activo = fechas.some(f => f.id === elegido) ? elegido
+      : fechas.find(f => agenda.get(f.id)?.some(c => c.estado !== 'cancelada' && ahora < c.cierraEn))?.id ?? dia(ahora);
     const foco = document.activeElement?.id;
-    const vistaDias = JSON.stringify([elegido, fechas]);
+    const vistaDias = JSON.stringify([activo, fechas]);
     if (vistaDias !== diasMostrados) {
       diasMostrados = vistaDias;
       dias.replaceChildren(...fechas.map(f => {
         const b = document.createElement('button');
         b.id = 'dia-' + f.id;
         b.textContent = f.texto;
-        b.setAttribute('aria-pressed', String(f.id === elegido));
+        b.setAttribute('aria-pressed', String(f.id === activo));
         b.onclick = () => { elegido = f.id; pintar(); };
         return b;
       }));
       if (foco?.startsWith('dia-')) document.getElementById(foco)?.focus({preventScroll:true});
     }
 
-    const clases = (agenda.get(elegido) ?? []).map(c => {
+    const clases = (agenda.get(activo) ?? []).map(c => {
       const cuando = dia(c.abreEn) === dia(ahora + DIA) ? 'mañana'
         : dia(c.abreEn) === dia(ahora) ? 'hoy' : etiqueta(c.abreEn);
       const estado = c.estado === 'cancelada' ? 'Cancelada' : ahora >= c.cierraEn ? 'Cerrada' : !c.libres ? 'Llena'
-        : ahora < c.abreEn ? 'Abre ' + cuando + ' a las ' + hora(c.abreEn) : '';
-      const disponibilidad = c.libres + (c.libres === 1 ? ' lugar' : ' lugares') + ' · Reservar';
+        : conReserva && ahora < c.abreEn ? 'Abre ' + cuando + ' a las ' + hora(c.abreEn) : '';
+      const disponibilidad = c.libres + (c.libres === 1 ? ' lugar' : ' lugares') + (conReserva ? ' · Reservar' : '');
       return {
         id: c.sesionId,
         deshabilitada: !!estado,
-        texto: [c.hora, c.programa, estado || disponibilidad].join(' · '),
-        titulo: [c.programa, etiqueta(c.cierraEn), c.hora].join(' · '),
+        hora: hora(c.cierraEn),
+        programa: c.programa,
+        detalle: estado || disponibilidad,
+        titulo: [c.programa, etiqueta(c.cierraEn), hora(c.cierraEn)].join(' · '),
       };
     });
     const vistaClases = JSON.stringify(clases);
     if (vistaClases === clasesMostradas) return;
     clasesMostradas = vistaClases;
 
-    lista.textContent = clases.length ? '' : 'Sin clases programadas.';
+    lista.replaceChildren(...(clases.length ? [] : [Object.assign(document.createElement('li'), {textContent:'Sin clases programadas.'})]));
     for (const c of clases) {
+      const fila = document.createElement('li');
+      const contenido = [span('clase__hora', c.hora), span('clase__programa', c.programa), span('clase__detalle', c.detalle)];
+      lista.append(fila);
+      if (!conReserva) {
+        fila.className = 'clase';
+        fila.append(...contenido);
+        continue;
+      }
       const b = document.createElement('button');
+      b.className = 'clase';
       b.id = 'clase-' + c.id;
       b.disabled = c.deshabilitada;
-      b.textContent = c.texto;
+      b.append(...contenido);
       b.onclick = () => {
         sessionId = c.id;
         mensaje.textContent = '';
@@ -81,7 +96,7 @@ export function iniciar(origen: Record<string,string>) {
         titulo.textContent = c.titulo;
         titulo.focus();
       };
-      lista.append(b);
+      fila.append(b);
     }
     if (foco?.startsWith('clase-')) document.getElementById(foco)?.focus({preventScroll:true});
   }
@@ -127,7 +142,7 @@ export function iniciar(origen: Record<string,string>) {
       if (llena) {
         const siguientes = [...agenda.values()].flat().filter(c => c.estado === 'programada' && c.libres && c.sesionId !== sessionId &&
           c.abreEn <= Date.now() && Date.now() < c.cierraEn).sort((a,b) => a.cierraEn-b.cierraEn).slice(0,3);
-        if (siguientes.length) mensaje.textContent += ' Disponibles: ' + siguientes.map(c => etiqueta(c.cierraEn)+' '+c.hora+' '+c.programa).join(', ');
+        if (siguientes.length) mensaje.textContent += ' Disponibles: ' + siguientes.map(c => etiqueta(c.cierraEn)+' '+hora(c.cierraEn)+' '+c.programa).join(', ');
       }
     } finally { boton.disabled = false; }
   };

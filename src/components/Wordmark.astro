@@ -1,46 +1,16 @@
 ---
-// The PRΛNA lockup: serif caps with the brand's Λ mark standing in for the "A".
-import BrandMark from './BrandMark.astro';
-
+// Logotipo oficial PRANA (archivo de Víctor, ver resources/logos). No se redibuja: usar siempre este archivo.
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
 ---
 
-<span class:list={['wordmark', className]} role="img" aria-label="Prana">
-  <span aria-hidden="true">PR</span>
-  <BrandMark class="wordmark__mark" />
-  <span aria-hidden="true">N</span>
-  <BrandMark class="wordmark__mark wordmark__mark--a" />
-</span>
+<img src="/logo-prana.webp" alt="PRANA" width="720" height="202" class:list={['wordmark', className]} />
 
 <style>
   .wordmark {
-    display: inline-flex;
-    align-items: baseline;
-    font-family: var(--font-display);
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    line-height: 1;
-    color: var(--color-ink);
-  }
-
-  /* The Λ glyphs sit on the baseline and rise to cap height, reading as "A". */
-  /* BrandMark is a child component, so its <svg> doesn't get this file's scope:
-     reach it through :global() under the scoped .wordmark. */
-  .wordmark :global(.wordmark__mark) {
-    /* Rise to Anton's cap height; width follows the mark's 84:76 viewBox. */
-    width: 0.95em;
-    height: 0.86em;
-    margin-inline: 0.05em 0.03em;
-    transition:
-      fill var(--duration-base) var(--ease-out-quart),
-      filter var(--duration-base) var(--ease-out-quart);
-  }
-
-  .wordmark :global(.wordmark__mark--a) {
-    margin-inline: 0.03em 0;
+    width: auto;
+    height: var(--logo-alto, 2rem);
   }
 </style>
