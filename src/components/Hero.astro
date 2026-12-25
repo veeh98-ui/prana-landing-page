@@ -38,7 +38,6 @@ const foto = (w: number) =>
     </h1>
 
     <div class="hero__foot">
-      <p class="hero__lede">{c.marca.subtitulo}</p>
       <div class="hero__actions">
         <a href={site.reservaUrl} class="btn btn-primary">{c.cta.texto}</a>
         <a href="#clases" class="btn btn-ghost">Ver clases</a>
@@ -135,13 +134,6 @@ const foto = (w: number) =>
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-sm) var(--space-md);
-  }
-
-  .hero__lede {
-    font-size: clamp(1.125rem, 1vw + 0.95rem, 2rem);
-    font-weight: 700;
-    line-height: 1.25;
-    text-wrap: balance;
   }
 
   .hero__actions {

@@ -1,7 +1,6 @@
 {
   "marca": {
     "nombre": "PRANA Training Studio",
-    "subtitulo": "Strength & Conditioning · Xalapa, Ver.",
     "lema": "Look strong. Feel strong. Be ready."
   },
   "cta": {
@@ -142,15 +141,15 @@
   "faq": [
     [
       "¿Necesito experiencia?",
-      "No. Cada clase la guía un coach."
+      "No. El coach te explica la técnica de cada ejercicio y te da la progresión que necesites, desde tu primera clase."
     ],
     [
       "¿Puedo ir solo un día?",
-      "Sí, con Drop In ($150) o con Week Pass ($625) para 5 días hábiles seguidos."
+      "Sí. El Drop In cuesta $150 y vale por una clase. Si vienes varios días, el Week Pass cuesta $625 por 5 días hábiles seguidos. Con ninguno pagas inscripción."
     ],
     [
       "¿Aceptan Wellhub o TotalPass?",
-      "Sí."
+      "Sí, puedes entrenar con cualquiera de los dos, sin contratar un plan de PRANA."
     ]
   ]
 }
