@@ -90,13 +90,13 @@
     {
       "id": "base-1",
       "nombre": "Base · 1 mes",
-      "precio_mxn": 900,
+      "precio_mxn": 950,
       "nota": "Un mes de entrenamiento"
     },
     {
       "id": "base-3",
       "nombre": "Base · 3 meses",
-      "precio_mxn": 2500,
+      "precio_mxn": 2550,
       "nota": "Tres meses de entrenamiento"
     },
     {
@@ -114,7 +114,7 @@
     {
       "id": "drop-in",
       "nombre": "Drop In",
-      "precio_mxn": 150,
+      "precio_mxn": 180,
       "nota": "Una clase"
     },
     {
@@ -153,7 +153,7 @@
     ],
     [
       "¿Puedo ir solo un día?",
-      "Sí. El Drop In cuesta $150 y es válido por una clase. Si vienes varios días, el Week Pass cuesta $625 por 5 días hábiles seguidos. Ninguno requiere inscripción."
+      "Sí. El Drop In cuesta $180 y es válido por una clase. Si vienes varios días, el Week Pass cuesta $625 por 5 días hábiles seguidos. Ninguno requiere inscripción."
     ],
     [
       "¿Aceptan Wellhub o TotalPass?",
